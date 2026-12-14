@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MONOLITH — promo</title>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 400; font-style: normal; font-display: block; src: url('fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 500; font-style: normal; font-display: block; src: url('fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 600; font-style: normal; font-display: block; src: url('fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 700; font-style: normal; font-display: block; src: url('fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; font-display: block; src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 500; font-style: normal; font-display: block; src: url('fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+  :root {
+    --bg: #0B1917;
+    --surface: #122421;
+    --surface-2: #172B27;
+    --line: #213B36;
+    --line-strong: #2B4A44;
+    --gold: #D8B46A;
+    --gold-dim: #7A6740;
+    --text: #F4EFE6;
+    --muted: #89A19C;
+    --muted-2: #7C948F;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0B1917; }
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #stage { position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+
+  .frame { position: absolute; inset: 38px; border: 1px solid var(--line); opacity: .85; }
+  .tick { position: absolute; width: 14px; height: 14px; border-color: var(--gold-dim); opacity: .55; }
+  .tick.tl { top: 38px; left: 38px; border-left: 1px solid; border-top: 1px solid; }
+  .tick.tr { top: 38px; right: 38px; border-right: 1px solid; border-top: 1px solid; }
+  .tick.bl { bottom: 38px; left: 38px; border-left: 1px solid; border-bottom: 1px solid; }
+  .tick.br { bottom: 38px; right: 38px; border-right: 1px solid; border-bottom: 1px solid; }
+
+  .meta {
+    position: absolute; top: 64px; left: 78px; right: 78px;
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .22em; color: var(--muted-2);
+    text-transform: uppercase; z-index: 6; opacity: 0;
+  }
+  .meta b { color: var(--muted); font-weight: 500; }
+
+  /* ---------- intro ---------- */
+  .intro {
+    position: absolute; inset: 0; z-index: 4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .intro-inner { display: flex; flex-direction: column; align-items: center; }
+  .intro-mark { width: 118px; height: 138px; display: block; }
+  .intro-word { display: flex; margin-top: 34px; font-size: 56px; font-weight: 700; letter-spacing: -0.005em; }
+  .intro-word span { display: inline-block; opacity: 0; }
+  .intro-word span + span { margin-left: .34em; }
+  .intro-rule { height: 2px; background: var(--gold); width: 0; margin-top: 26px; }
+  .intro-tag {
+    margin-top: 22px; font-family: var(--mono); font-size: 11px; letter-spacing: .3em;
+    color: var(--muted); text-transform: uppercase; opacity: 0; text-align: center;
+  }
+
+  /* ---------- product ---------- */
+  .product {
+    position: absolute; inset: 0; z-index: 2; opacity: 0;
+    display: grid; grid-template-columns: 640px 400px; gap: 96px;
+    align-items: center; justify-content: center; padding: 96px 120px;
+  }
+
+  .copy { position: relative; height: 380px; }
+  .copy-phase { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+  .kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--muted-2); display: flex; align-items: center; gap: 12px;
+  }
+  .kicker .num { color: var(--gold); }
+  .kicker .bar { width: 32px; height: 1px; background: var(--line-strong); display: inline-block; }
+  .copy h1 { font-size: 62px; line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; margin-top: 22px; }
+  .copy p { font-size: 18px; line-height: 1.55; color: var(--muted); margin-top: 22px; max-width: 520px; }
+  .specs { display: flex; align-items: center; gap: 14px; margin-top: 34px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--muted-2); text-transform: uppercase; }
+  .specs i { width: 3px; height: 3px; background: var(--gold-dim); display: inline-block; }
+
+  .device-wrap { display: flex; justify-content: center; align-items: center; }
+  .device {
+    position: relative; width: 360px; height: 752px; border-radius: 46px;
+    border: 1px solid var(--line-strong); background: #081311; padding: 9px;
+    box-shadow: 0 60px 120px -50px #000, 0 0 0 1px rgba(216,180,106,.04) inset;
+    opacity: 0; will-change: transform, opacity;
+  }
+  .device::before {
+    content: ''; position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+    width: 84px; height: 20px; border-radius: 12px; background: #050D0B; border: 1px solid #162622; z-index: 8;
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%; border-radius: 37px; overflow: hidden;
+    background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column;
+  }
+  .statusbar {
+    height: 30px; flex: 0 0 30px; display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 18px 0; font-family: var(--mono); font-size: 9px; color: var(--muted); z-index: 7;
+  }
+  .statusbar .cell { display: flex; align-items: center; gap: 4px; }
+  .statusbar svg { display: block; opacity: .8; }
+
+  .screens { position: relative; flex: 1; overflow: hidden; }
+  .appscreen {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    padding: 6px 13px 0; opacity: 0; will-change: transform, opacity;
+  }
+  .appscreen.today { opacity: 1; }
+
+  .app-head { display: flex; align-items: flex-start; justify-content: space-between; padding-top: 6px; }
+  .app-head .month { font-family: var(--mono); font-size: 8px; letter-spacing: .16em; color: var(--muted-2); text-transform: uppercase; }
+  .app-head h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-top: 4px; }
+  .streak-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid var(--gold-dim);
+    border-radius: 8px; color: var(--gold); font-family: var(--mono); font-size: 9px; line-height: 1;
+    background: rgba(216,180,106,.05);
+  }
+  .streak-pill .dot { width: 4px; height: 4px; border-radius: 2px; background: var(--gold); }
+
+  .completion { margin-top: 14px; }
+  .completion .row { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em; color: var(--muted-2); text-transform: uppercase; }
+  .completion .row b { color: var(--text); font-weight: 500; }
+  .completion .row .pct { color: var(--gold); }
+  .rail { height: 3px; background: #1A302C; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .rail span { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 2px; }
+
+  .habit-card {
+    display: grid; grid-template-columns: 31px 1fr auto; gap: 10px; align-items: center;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+    padding: 9px 10px; margin-top: 8px;
+  }
+  .habit-icon { width: 31px; height: 31px; border: 1px solid var(--line-strong); border-radius: 8px; display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: var(--gold); }
+  .habit-name { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+  .habit-meta { font-family: var(--mono); font-size: 8.5px; color: var(--muted-2); margin-top: 3px; letter-spacing: .02em; }
+  .ring { position: relative; width: 34px; height: 34px; }
+  .ring svg { transform: rotate(-90deg); display: block; }
+  .ring .ring-fill { stroke-dasharray: 81.68; stroke-dashoffset: 81.68; }
+  .ring .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 8px; color: var(--gold); }
+  .meter { font-family: var(--mono); font-size: 9px; color: var(--gold); border: 1px solid var(--gold-dim); border-radius: 7px; padding: 4px 6px; }
+
+  .section-label { font-family: var(--mono); font-size: 8px; letter-spacing: .18em; color: var(--muted-2); margin: 14px 0 4px; text-transform: uppercase; }
+  .task-row { display: grid; grid-template-columns: 18px 1fr auto; gap: 9px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(33,59,54,.75); }
+  .task-row:last-child { border-bottom: 0; }
+  .box { width: 18px; height: 18px; border: 1.4px solid var(--line-strong); border-radius: 6px; display: grid; place-items: center; background: transparent; }
+  .box svg { opacity: 0; }
+  .box.done { border-color: var(--gold); background: var(--gold); }
+  .box.done svg { opacity: 1; }
+  .task-title { font-size: 11.5px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
+  .task-meta { font-family: var(--mono); font-size: 8px; color: var(--muted-2); margin-top: 3px; letter-spacing: .02em; }
+  .task-meta .tag { color: var(--gold-dim); }
+  .focus-pill { font-family: var(--mono); font-size: 8px; color: var(--gold); border: 1px solid var(--gold-dim); border-radius: 6px; padding: 3px 5px; }
+
+  .omni {
+    margin-top: auto; height: 40px; border: 1px solid var(--line-strong); border-radius: 11px;
+    display: flex; align-items: center; gap: 8px; padding: 0 9px; background: var(--surface); flex: 0 0 40px;
+  }
+  .omni .plus { color: var(--gold); font-size: 15px; line-height: 1; }
+  .omni .hint { font-size: 10px; color: var(--muted-2); white-space: nowrap; overflow: hidden; }
+  .omni .key { margin-left: auto; width: 25px; height: 25px; border: 1px solid var(--gold-dim); border-radius: 6px; display: grid; place-items: center; color: var(--gold); font-family: var(--mono); font-size: 10px; }
+
+  .tabbar { flex: 0 0 52px; margin-top: auto; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4,1fr); padding-top: 7px; }
+  .today .tabbar { margin-top: 9px; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted-2); font-size: 7.5px; letter-spacing: .02em; }
+  .tab svg { display: block; }
+  .tab.active { color: var(--gold); }
+  .tab .tabdot { width: 2.5px; height: 2.5px; border-radius: 50%; background: transparent; }
+  .tab.active .tabdot { background: var(--gold); }
+
+  .weekstrip { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-top: 14px; }
+  .day { text-align: center; border: 1px solid transparent; border-radius: 8px; padding: 4px 0; }
+  .day .dow { font-family: var(--mono); font-size: 7px; color: var(--muted-2); letter-spacing: .1em; }
+  .day .num { font-family: var(--mono); font-size: 10px; margin-top: 3px; color: var(--muted); }
+  .day.on { border-color: var(--gold-dim); background: rgba(216,180,106,.06); }
+  .day.on .num { color: var(--gold); }
+
+  .heat-head { display: flex; justify-content: space-between; margin-top: 16px; font-family: var(--mono); font-size: 7px; letter-spacing: .14em; color: var(--muted-2); text-transform: uppercase; }
+  .heat-head span:last-child { color: var(--gold-dim); }
+  .heat { display: grid; grid-template-columns: repeat(52, 5px); grid-auto-rows: 5px; gap: 1px; justify-content: center; margin-top: 8px; }
+  .heat i { display: block; border-radius: 2px; background: #142A26; opacity: .85; }
+
+  .streakcard { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 12px; margin-top: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .streakcard .lab { font-family: var(--mono); font-size: 8px; letter-spacing: .16em; color: var(--muted-2); text-transform: uppercase; }
+  .streakcard .val { font-family: var(--mono); font-size: 34px; line-height: 1; color: var(--text); margin-top: 7px; letter-spacing: -.02em; }
+  .streakcard .val small { font-size: 9px; color: var(--muted-2); letter-spacing: .1em; margin-left: 6px; }
+  .streakcard .sub { font-family: var(--mono); font-size: 8px; color: var(--gold-dim); margin-top: 6px; letter-spacing: .04em; }
+
+  .habit-line { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid rgba(33,59,54,.7); }
+  .habit-line:last-of-type { border-bottom: 0; }
+  .habit-line .name { font-size: 11px; font-weight: 500; }
+  .habit-line .meta { font-family: var(--mono); font-size: 8px; color: var(--muted-2); margin-top: 2px; }
+  .stepper { margin-left: auto; display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 9px; color: var(--gold); }
+  .stepper .btn { width: 17px; height: 17px; border: 1px solid var(--line-strong); border-radius: 5px; display: grid; place-items: center; color: var(--muted); font-size: 10px; }
+
+  .restday { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; border: 1px dashed var(--line-strong); border-radius: 10px; padding: 9px 10px; }
+  .restday span { font-size: 10px; color: var(--muted); }
+  .restday .switch { width: 26px; height: 15px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line-strong); position: relative; }
+  .restday .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--muted-2); }
+
+  .notecard { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); padding: 11px; margin-top: 10px; opacity: 0; }
+  .notecard .top { display: flex; justify-content: space-between; align-items: center; }
+  .notecard .pin { font-family: var(--mono); font-size: 7px; letter-spacing: .16em; color: var(--gold); text-transform: uppercase; }
+  .notecard .tag { font-family: var(--mono); font-size: 8px; color: var(--muted-2); }
+  .notecard h3 { font-size: 12px; font-weight: 600; margin-top: 7px; letter-spacing: -.01em; }
+  .checkitem { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 9.5px; color: var(--muted); }
+  .checkitem .box { width: 13px; height: 13px; border-radius: 4px; }
+  .checkitem .box svg { width: 9px; height: 9px; }
+  .note-line { height: 1px; background: var(--line); margin-top: 7px; opacity: .8; }
+  .note-line.short { width: 70%; }
+  .promote { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--gold-dim); border-radius: 10px; padding: 8px 10px; margin-top: 12px; background: rgba(216,180,106,.04); }
+  .promote span { font-size: 9.5px; color: var(--gold); }
+  .promote .hint { font-family: var(--mono); font-size: 8px; color: var(--gold-dim); }
+
+  /* ---------- end ---------- */
+  .end {
+    position: absolute; inset: 0; z-index: 5; background: transparent;
+    display: flex; align-items: center; justify-content: center; opacity: 0;
+  }
+  .end-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .end-mark { width: 104px; height: 122px; }
+  .end-word { font-size: 52px; font-weight: 700; letter-spacing: .32em; margin: 30px 0 0; padding-left: .32em; }
+  .end-rule { height: 2px; background: var(--gold); width: 0; margin-top: 22px; }
+  .end-tag { margin-top: 22px; font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; opacity: 0; }
+  .end-line { margin-top: 26px; font-size: 19px; color: var(--muted); opacity: 0; }
+  .end-url {
+    margin-top: 30px; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--gold-dim); border-radius: 10px; padding: 12px 20px;
+    font-family: var(--mono); font-size: 17px; color: var(--gold); letter-spacing: .02em; opacity: 0;
+  }
+  .end-url .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: inline-block; }
+  .end-meta { margin-top: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: var(--muted-2); text-transform: uppercase; opacity: 0; }
+
+  /* ---------- portrait ---------- */
+  body.portrait .frame { inset: 26px; }
+  body.portrait .tick.tl { top: 26px; left: 26px; }
+  body.portrait .tick.tr { top: 26px; right: 26px; }
+  body.portrait .tick.bl { bottom: 26px; left: 26px; }
+  body.portrait .tick.br { bottom: 26px; right: 26px; }
+  body.portrait .meta { top: 52px; left: 58px; right: 58px; font-size: 10px; }
+  body.portrait .intro-mark { width: 138px; height: 160px; }
+  body.portrait .intro-word { font-size: 64px; }
+  body.portrait .intro-tag { font-size: 10px; letter-spacing: .22em; }
+  body.portrait .product {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
+    padding: 150px 64px 0; gap: 14px;
+  }
+  body.portrait .copy { height: 340px; width: 100%; }
+  body.portrait .copy-phase { justify-content: flex-start; }
+  body.portrait .copy h1 { font-size: 64px; margin-top: 20px; }
+  body.portrait .copy p { font-size: 18px; margin-top: 18px; max-width: 640px; }
+  body.portrait .specs { margin-top: 24px; }
+  body.portrait .device-wrap { align-self: center; margin-top: 8px; transform: scale(1.46); transform-origin: top center; }
+  body.portrait .end-word { font-size: 56px; letter-spacing: .28em; padding-left: .28em; }
+  body.portrait .end-line { font-size: 20px; }
+  body.portrait .end-url { font-size: 19px; }
+  body.portrait .end-tag { font-size: 10px; letter-spacing: .24em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="frame"></div>
+  <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+
+  <div class="meta" id="meta">
+    <span><b>MONOLITH</b> &nbsp;/&nbsp; promo 01</span>
+    <span>offline-first</span>
+  </div>
+
+  <!-- intro -->
+  <section class="intro" id="intro">
+    <div class="intro-inner">
+      <svg class="intro-mark" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gintro" x1="4" y1="6" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#EBD198"/><stop offset="0.48" stop-color="#D8B46A"/><stop offset="1" stop-color="#B08E4F"/>
+          </linearGradient>
+        </defs>
+        <g stroke-linejoin="miter" stroke-linecap="butt">
+          <path id="markM" d="M9.5 45V13.5L24 32.5L38.5 13.5V45" stroke="url(#gintro)" stroke-width="8.5" stroke-dasharray="130" stroke-dashoffset="130"/>
+          <path id="markBase" d="M4 48.5H15M33 48.5H44" stroke="url(#gintro)" stroke-width="3" stroke-dasharray="26" stroke-dashoffset="26"/>
+          <path id="markHairA" d="M9.5 17V42" stroke="#F4EFE6" stroke-width="1.1" opacity="0"/>
+          <path id="markHairB" d="M38.5 17V42" stroke="#F4EFE6" stroke-width="1.1" opacity="0"/>
+          <path id="markHairC" d="M14.5 20.5L24 33L33.5 20.5" stroke="#F4EFE6" stroke-width="0.9" opacity="0"/>
+          <path id="markBase2" d="M6.5 52H15M33 52H41.5" stroke="url(#gintro)" stroke-width="1.6" opacity="0"/>
+        </g>
+      </svg>
+      <div class="intro-word" id="introWord" aria-label="MONOLITH">
+        <span>M</span><span>O</span><span>N</span><span>O</span><span>L</span><span>I</span><span>T</span><span>H</span>
+      </div>
+      <div class="intro-rule" id="introRule"></div>
+      <div class="intro-tag" id="introTag">Offline-first personal command center</div>
+    </div>
+  </section>
+
+  <!-- product -->
+  <section class="product" id="product">
+    <div class="copy">
+      <div class="copy-phase" id="copy1">
+        <div class="kicker"><span class="num">01</span><span class="bar"></span>The surface</div>
+        <h1>One quiet<br/>command center.</h1>
+        <p>Tasks, habits, deep work, notes and mood in a single surface. No account, no server.</p>
+        <div class="specs"><span>No account</span><i></i><span>No cloud</span><i></i><span>Works offline</span></div>
+      </div>
+      <div class="copy-phase" id="copy2">
+        <div class="kicker"><span class="num">02</span><span class="bar"></span>The rhythm</div>
+        <h1>Streaks that<br/>respect real life.</h1>
+        <p>A 52-week heatmap, three streak freezes and rest days when you need them.</p>
+        <div class="specs"><span>Heatmap</span><i></i><span>Freeze</span><i></i><span>Rest day</span></div>
+      </div>
+      <div class="copy-phase" id="copy3">
+        <div class="kicker"><span class="num">03</span><span class="bar"></span>The work</div>
+        <h1>Notes that<br/>become actions.</h1>
+        <p>Markdown checklists, a calendar strip, and one tap to promote a note to a task.</p>
+        <div class="specs"><span>Markdown</span><i></i><span>Calendar</span><i></i><span>Promote</span></div>
+      </div>
+    </div>
+
+    <div class="device-wrap">
+      <div class="device" id="device">
+        <div class="screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="cell">
+              <svg width="11" height="8" viewBox="0 0 11 8" fill="none"><rect x="0" y="5" width="2" height="3" rx=".5" fill="#89A19C"/><rect x="3" y="3.5" width="2" height="4.5" rx=".5" fill="#89A19C"/><rect x="6" y="2" width="2" height="6" rx=".5" fill="#89A19C"/><rect x="9" y="0.5" width="2" height="7.5" rx=".5" fill="#89A19C"/></svg>
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 2.6C4.2 0 7.8 0 11 2.6" stroke="#89A19C" stroke-width="1"/><path d="M3 4.4C5 2.9 7 2.9 9 4.4" stroke="#89A19C" stroke-width="1"/><circle cx="6" cy="6.4" r="1" fill="#89A19C"/></svg>
+              <svg width="15" height="8" viewBox="0 0 15 8" fill="none"><rect x=".5" y="1" width="12" height="6" rx="1.6" stroke="#7C948F"/><rect x="2" y="2.5" width="8" height="3" rx=".8" fill="#D8B46A"/><rect x="13.5" y="3" width="1" height="2" rx=".5" fill="#7C948F"/></svg>
+            </span>
+          </div>
+
+          <div class="screens">
+            <!-- TODAY -->
+            <div class="appscreen today" id="screenToday">
+              <div class="app-head">
+                <div><div class="month">Monday · 14 dec</div><h2>Today</h2></div>
+                <span class="streak-pill"><span class="dot"></span>26</span>
+              </div>
+
+              <div class="completion">
+                <div class="row"><span><b>TODAY</b> · 2 of 3 habits</span><span class="pct" id="pct">33%</span></div>
+                <div class="rail"><span id="rail" style="width:33%"></span></div>
+              </div>
+
+              <div class="habit-card">
+                <div class="habit-icon">W</div>
+                <div><div class="habit-name">Morning walk</div><div class="habit-meta">4-day streak · 08:10</div></div>
+                <div class="ring">
+                  <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#213B36" stroke-width="2.5"/><circle class="ring-fill" data-value="0.8" data-delay="0" cx="17" cy="17" r="13" fill="none" stroke="#D8B46A" stroke-width="2.5" stroke-linecap="round"/></svg>
+                  <span class="ring-label">80</span>
+                </div>
+              </div>
+
+              <div class="habit-card">
+                <div class="habit-icon">H</div>
+                <div><div class="habit-name">Hydration</div><div class="habit-meta">6 / 8 glasses</div></div>
+                <div class="meter" id="meter">6 / 8</div>
+              </div>
+
+              <div class="habit-card">
+                <div class="habit-icon">R</div>
+                <div><div class="habit-name">Read 30m</div><div class="habit-meta">timed habit · 30 min</div></div>
+                <div class="ring">
+                  <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#213B36" stroke-width="2.5"/><circle class="ring-fill" data-value="1" data-delay="0.1" cx="17" cy="17" r="13" fill="none" stroke="#D8B46A" stroke-width="2.5" stroke-linecap="round"/></svg>
+                  <span class="ring-label">1</span>
+                </div>
+              </div>
+
+              <div class="section-label">Next</div>
+
+              <div class="task-row">
+                <span class="box"></span>
+                <div><div class="task-title">Ship the release notes</div><div class="task-meta">18:00 · <span class="tag">#work</span></div></div>
+                <span class="focus-pill">25:00</span>
+              </div>
+
+              <div class="task-row">
+                <span class="box" id="task2box"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5.4L4 7.4L8.2 2.8" stroke="#10201C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div><div class="task-title" id="task2title">Review the design system</div><div class="task-meta"><span class="tag">#design</span> · 2 sub-tasks</div></div>
+              </div>
+
+              <div class="task-row">
+                <span class="box done"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5.4L4 7.4L8.2 2.8" stroke="#10201C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div><div class="task-title" style="color:#7C948F;text-decoration:line-through">Plan the week</div><div class="task-meta">09:00</div></div>
+              </div>
+
+              <div class="omni">
+                <span class="plus">+</span><span class="hint">Add a task, note or habit…</span><span class="key">↵</span>
+              </div>
+              <div class="tabbar">
+                <span class="tab active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span>Today</span><i class="tabdot"></i></span>
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>Tasks</span><i class="tabdot"></i></span>
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg><span>Habits</span><i class="tabdot"></i></span>
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg><span>Notes</span><i class="tabdot"></i></span>
+              </div>
+            </div>
+
+            <!-- HABITS -->
+            <div class="appscreen" id="screenHabits">
+              <div class="app-head">
+                <div><div class="month">December 2026</div><h2>Habits</h2></div>
+                <span class="streak-pill"><span class="dot"></span>26</span>
+              </div>
+
+              <div class="weekstrip">
+                <div class="day"><div class="dow">M</div><div class="num">8</div></div>
+                <div class="day"><div class="dow">T</div><div class="num">9</div></div>
+                <div class="day"><div class="dow">W</div><div class="num">10</div></div>
+                <div class="day"><div class="dow">T</div><div class="num">11</div></div>
+                <div class="day"><div class="dow">F</div><div class="num">12</div></div>
+                <div class="day"><div class="dow">S</div><div class="num">13</div></div>
+                <div class="day on"><div class="dow">S</div><div class="num">14</div></div>
+              </div>
+
+              <div class="heat-head"><span>Annual activity</span><span>217 days · best 26d</span></div>
+              <div class="heat" id="heatmap"></div>
+
+              <div class="streakcard">
+                <div>
+                  <div class="lab">Current streak</div>
+                  <div class="val"><span id="streakNum">0</span><small>days</small></div>
+                  <div class="sub">2 freezes left · rest day on</div>
+                </div>
+                <div class="ring" style="width:52px;height:52px">
+                  <svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="#213B36" stroke-width="3"/><circle class="ring-fill" id="streakRing" cx="26" cy="26" r="21" fill="none" stroke="#D8B46A" stroke-width="3" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95"/></svg>
+                  <span class="ring-label" style="font-size:9px">72%</span>
+                </div>
+              </div>
+
+              <div class="habit-line">
+                <div class="habit-icon" style="width:27px;height:27px">W</div>
+                <div><div class="name">Morning walk</div><div class="meta">4-day streak</div></div>
+                <span class="meter" style="margin-left:auto">DONE</span>
+              </div>
+              <div class="habit-line">
+                <div class="habit-icon" style="width:27px;height:27px">H</div>
+                <div><div class="name">Hydration</div><div class="meta">6 / 8 glasses</div></div>
+                <span class="stepper"><span class="btn">−</span>6 / 8<span class="btn">+</span></span>
+              </div>
+
+              <div class="restday"><span>Rest day · streak protected</span><span class="switch"></span></div>
+
+              <div class="tabbar">
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span>Today</span><i class="tabdot"></i></span>
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>Tasks</span><i class="tabdot"></i></span>
+                <span class="tab active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg><span>Habits</span><i class="tabdot"></i></span>
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg><span>Notes</span><i class="tabdot"></i></span>
+              </div>
+            </div>
+
+            <!-- NOTES -->
+            <div class="appscreen" id="screenNotes">
+              <div class="app-head">
+                <div><div class="month">Monday · 14 dec</div><h2>Notes <span style="font-family:var(--mono);font-size:10px;color:var(--muted-2);font-weight:400">8</span></h2></div>
+                <span class="streak-pill">⌕</span>
+              </div>
+
+              <div class="weekstrip">
+                <div class="day"><div class="dow">M</div><div class="num">8</div></div>
+                <div class="day"><div class="dow">T</div><div class="num">9</div></div>
+                <div class="day"><div class="dow">W</div><div class="num">10</div></div>
+                <div class="day"><div class="dow">T</div><div class="num">11</div></div>
+                <div class="day"><div class="dow">F</div><div class="num">12</div></div>
+                <div class="day"><div class="dow">S</div><div class="num">13</div></div>
+                <div class="day on"><div class="dow">S</div><div class="num">14</div></div>
+              </div>
+
+              <div class="notecard" id="note1">
+                <div class="top"><span class="pin">Pinned</span><span class="tag">#dev</span></div>
+                <h3>Architecture notes</h3>
+                <div class="checkitem"><span class="box done" style="border-color:#D8B46A;background:#D8B46A"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 5.4L4 7.4L8.2 2.8" stroke="#10201C" stroke-width="1.6"/></svg></span>Dexie schema v4 migration</div>
+                <div class="checkitem" id="checkItem"><span class="box" id="checkBox"><svg width="8" height="8" viewBox="0 0 10 10" fill="none"><path d="M2 5.4L4 7.4L8.2 2.8" stroke="#10201C" stroke-width="1.6"/></svg></span>Gist sync with backoff</div>
+              </div>
+
+              <div class="notecard" id="note2">
+                <div class="top"><span class="pin" style="color:#7C948F">Note</span><span class="tag">#life</span></div>
+                <h3>Gift ideas</h3>
+                <div class="note-line"></div>
+                <div class="note-line short"></div>
+              </div>
+
+              <div class="promote" id="promote"><span>Promote to task</span><span class="hint">⌘ ↵</span></div>
+
+              <div class="tabbar">
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span>Today</span><i class="tabdot"></i></span>
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>Tasks</span><i class="tabdot"></i></span>
+                <span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg><span>Habits</span><i class="tabdot"></i></span>
+                <span class="tab active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg><span>Notes</span><i class="tabdot"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end card -->
+  <section class="end" id="end">
+    <div class="end-inner">
+      <svg class="end-mark" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gend" x1="4" y1="6" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#EBD198"/><stop offset="0.48" stop-color="#D8B46A"/><stop offset="1" stop-color="#B08E4F"/>
+          </linearGradient>
+        </defs>
+        <g stroke-linejoin="miter" stroke-linecap="butt">
+          <path d="M9.5 45V13.5L24 32.5L38.5 13.5V45" stroke="url(#gend)" stroke-width="8.5"/>
+          <path d="M9.5 17V42" stroke="#F4EFE6" stroke-width="1.1" opacity="0.4"/>
+          <path d="M38.5 17V42" stroke="#F4EFE6" stroke-width="1.1" opacity="0.4"/>
+          <path d="M14.5 20.5L24 33L33.5 20.5" stroke="#F4EFE6" stroke-width="0.9" opacity="0.32"/>
+          <path d="M4 48.5H15M33 48.5H44" stroke="url(#gend)" stroke-width="3"/>
+          <path d="M6.5 52H15M33 52H41.5" stroke="url(#gend)" stroke-width="1.6" opacity="0.7"/>
+        </g>
+      </svg>
+      <div class="end-word" id="endWord">MONOLITH</div>
+      <div class="end-rule" id="endRule"></div>
+      <div class="end-tag" id="endTag">Offline-first personal command center</div>
+      <div class="end-line" id="endLine">No account. No server. No network required.</div>
+      <div class="end-url" id="endUrl"><span class="dot"></span>github.com/Jaskirat025/monolith</div>
+      <div class="end-meta" id="endMeta">Android APK · PWA · v1.0.0</div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const D = 16.2;
+  const params = new URLSearchParams(location.search);
+  const capture = params.get('capture') === '1';
+  if (innerHeight > innerWidth) document.body.classList.add('portrait');
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const range = (t, a, b) => clamp01((t - a) / (b - a));
+  const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInCubic = (x) => x * x * x;
+  const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const mix = (hexA, hexB, p) => {
+    const a = parseInt(hexA.slice(1), 16), b = parseInt(hexB.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, p));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, p));
+    const bl = Math.round(lerp(a & 255, b & 255, p));
+    return `rgb(${r},${g},${bl})`;
+  };
+
+  // ---------- build heatmap ----------
+  const heat = $('#heatmap');
+  for (let r = 0; r < 7; r++) {
+    for (let c = 0; c < 52; c++) {
+      const cell = document.createElement('i');
+      const v = (c * 7 + r * 11 + ((c * 5 + r * 3) % 9)) % 12;
+      const level = c >= 47 ? 0 : v < 7 ? 2 : v < 9 ? 1 : 0;
+      cell.dataset.level = String(level);
+      cell.dataset.delay = String((c + r * 0.7) * 0.006);
+      heat.appendChild(cell);
+    }
+  }
+
+  const els = {
+    intro: $('#intro'), introWord: $$('#introWord span'), introRule: $('#introRule'), introTag: $('#introTag'),
+    markM: $('#markM'), markBase: $('#markBase'), markBase2: $('#markBase2'),
+    hair: [$('#markHairA'), $('#markHairB'), $('#markHairC')],
+    meta: $('#meta'),
+    product: $('#product'), device: $('#device'),
+    copy: [$('#copy1'), $('#copy2'), $('#copy3')],
+    screens: { today: $('#screenToday'), habits: $('#screenHabits'), notes: $('#screenNotes') },
+    rings: $$('.ring-fill:not(#streakRing)'),
+    pct: $('#pct'), rail: $('#rail'),
+    task2box: $('#task2box'), task2title: $('#task2title'),
+    cells: $$('#heatmap i'), streakNum: $('#streakNum'), streakRing: $('#streakRing'),
+    note1: $('#note1'), note2: $('#note2'), checkBox: $('#checkBox'), promote: $('#promote'),
+    end: $('#end'), endWord: $('#endWord'), endRule: $('#endRule'), endTag: $('#endTag'),
+    endLine: $('#endLine'), endUrl: $('#endUrl'), endMeta: $('#endMeta'), endMark: $('.end-mark'),
+  };
+
+  const setOpacity = (el, v) => { el.style.opacity = String(v); };
+
+  function seek(t) {
+    // intro
+    const introOut = range(t, 2.55, 2.98);
+    els.intro.style.opacity = String(1 - easeInCubic(introOut));
+    els.intro.style.transform = `translateY(${-36 * easeInCubic(introOut)}px)`;
+
+    const draw = easeOutCubic(range(t, 0.15, 1.2));
+    els.markM.style.strokeDashoffset = String(130 * (1 - draw));
+    const drawBase = easeOutCubic(range(t, 0.8, 1.35));
+    els.markBase.style.strokeDashoffset = String(26 * (1 - drawBase));
+    els.markBase2.style.opacity = String(0.7 * range(t, 1.0, 1.4));
+    els.hair.forEach((h, i) => { h.style.opacity = String((i === 2 ? 0.32 : 0.4) * range(t, 1.0 + i * 0.08, 1.5 + i * 0.08)); });
+
+    els.introWord.forEach((s, i) => {
+      const p = range(t, 0.95 + i * 0.06, 1.4 + i * 0.06);
+      s.style.opacity = String(p);
+      s.style.transform = `translateY(${16 * (1 - p)}px)`;
+    });
+
+    const ruleP = easeOutCubic(range(t, 1.45, 2.05));
+    els.introRule.style.width = `${120 * ruleP}px`;
+    els.introRule.style.opacity = String(range(t, 1.45, 1.75));
+    els.introTag.style.opacity = String(range(t, 1.8, 2.35));
+
+    // top meta
+    setOpacity(els.meta, 0.75 * range(t, 1.5, 2.1) * (1 - range(t, 12.05, 12.35)));
+
+    // product + device
+    const prodIn = range(t, 2.98, 3.4);
+    const prodOut = range(t, 12.05, 12.45);
+    els.product.style.opacity = String(prodIn * (1 - prodOut));
+
+    const devIn = easeOutCubic(range(t, 2.98, 3.72));
+    const devOut = easeOutCubic(range(t, 12.05, 12.45));
+    const float = Math.sin((t - 2.9) * 1.15) * 4;
+    const dx = 170 * (1 - devIn);
+    const dy = 50 * devOut + float * (1 - devOut);
+    const rot = 1.8 * (1 - devIn);
+    els.device.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg)`;
+    els.device.style.opacity = String(devIn * (1 - devOut));
+
+    // copy phases
+    const phase = (el, a, b, outA, outB) => {
+      const pin = easeOutCubic(range(t, a, b));
+      const pout = easeOutCubic(range(t, outA, outB));
+      el.style.opacity = String(pin * (1 - pout));
+      el.style.transform = `translateY(${26 * (1 - pin) - 22 * pout}px)`;
+    };
+    phase(els.copy[0], 3.0, 3.5, 5.9, 6.28);
+    phase(els.copy[1], 6.18, 6.68, 9.18, 9.56);
+    phase(els.copy[2], 9.48, 9.98, 12.0, 12.36);
+
+    // screens
+    const todayOut = easeOutCubic(range(t, 6.02, 6.4));
+    els.screens.today.style.opacity = String(1 - todayOut);
+    els.screens.today.style.transform = `translateX(${-22 * todayOut}px)`;
+
+    const hIn = easeOutCubic(range(t, 6.22, 6.62));
+    const hOut = easeOutCubic(range(t, 9.22, 9.6));
+    els.screens.habits.style.opacity = String(hIn * (1 - hOut));
+    els.screens.habits.style.transform = `translateX(${22 * (1 - hIn) - 22 * hOut}px)`;
+
+    const nIn = easeOutCubic(range(t, 9.48, 9.88));
+    els.screens.notes.style.opacity = String(nIn);
+    els.screens.notes.style.transform = `translateX(${22 * (1 - nIn)}px)`;
+
+    // rings (today)
+    const C = 81.68;
+    els.rings.forEach((ring) => {
+      const val = parseFloat(ring.dataset.value || '1');
+      const delay = parseFloat(ring.dataset.delay || '0');
+      const p = easeOutCubic(range(t, 3.32 + delay, 3.98 + delay));
+      ring.style.strokeDashoffset = String(C * (1 - p * val));
+    });
+
+    // completion meter
+    const meterP = easeOutCubic(range(t, 3.42, 4.32));
+    const pct = Math.round(lerp(33, 67, meterP));
+    els.pct.textContent = `${pct}%`;
+    els.rail.style.width = `${pct}%`;
+
+    // task check
+    const checkP = easeOutCubic(range(t, 4.35, 4.62));
+    els.task2box.style.background = checkP > 0.5 ? '#D8B46A' : 'transparent';
+    els.task2box.style.borderColor = checkP > 0.5 ? '#D8B46A' : '#2B4A44';
+    els.task2box.querySelector('svg').style.opacity = String(checkP);
+    els.task2title.style.color = checkP > 0.5 ? '#7C948F' : '#F4EFE6';
+    els.task2title.style.textDecoration = checkP > 0.5 ? 'line-through' : 'none';
+
+    // heatmap
+    const baseCell = '#142A26';
+    els.cells.forEach((cell) => {
+      const delay = parseFloat(cell.dataset.delay);
+      const level = Number(cell.dataset.level);
+      const p = easeOutCubic(range(t, 6.5 + delay, 6.95 + delay));
+      const target = level === 2 ? '#D8B46A' : level === 1 ? '#7A6740' : '#182E2A';
+      cell.style.backgroundColor = mix(baseCell, target, p);
+      cell.style.opacity = String(lerp(0.8, level === 0 ? 0.65 : 1, p));
+      cell.style.transform = `scale(${lerp(0.72, 1, p)})`;
+    });
+
+    const streakP = easeOutCubic(range(t, 6.65, 7.65));
+    if (els.streakNum.textContent !== String(Math.round(26 * streakP))) {
+      els.streakNum.textContent = String(Math.round(26 * streakP));
+    }
+    els.streakRing.style.strokeDashoffset = String(131.95 * (1 - 0.72 * streakP));
+
+    // notes
+    const n1 = easeOutCubic(range(t, 9.72, 10.16));
+    els.note1.style.opacity = String(n1);
+    els.note1.style.transform = `translateY(${22 * (1 - n1)}px)`;
+    const n2 = easeOutCubic(range(t, 9.92, 10.36));
+    els.note2.style.opacity = String(n2);
+    els.note2.style.transform = `translateY(${22 * (1 - n2)}px)`;
+    const checkNote = range(t, 10.45, 10.72);
+    els.checkBox.style.background = checkNote > 0.5 ? '#D8B46A' : 'transparent';
+    els.checkBox.style.borderColor = checkNote > 0.5 ? '#D8B46A' : '#2B4A44';
+    els.checkBox.querySelector('svg').style.opacity = String(checkNote);
+    const promoteP = easeOutCubic(range(t, 10.7, 11.1));
+    els.promote.style.opacity = String(0.55 + 0.45 * promoteP);
+    els.promote.style.transform = `translateY(${10 * (1 - promoteP)}px)`;
+
+    // end card
+    const endIn = easeOutCubic(range(t, 12.25, 12.55));
+    els.end.style.opacity = String(endIn);
+    els.end.style.pointerEvents = endIn > 0.5 ? 'auto' : 'none';
+    els.endMark.style.opacity = String(range(t, 12.3, 12.75));
+    els.endMark.style.transform = `scale(${lerp(0.9, 1, easeOutExpo(range(t, 12.3, 12.85)))})`;
+
+    const endWordP = range(t, 12.45, 12.95);
+    els.endWord.style.opacity = String(endWordP);
+    els.endWord.style.letterSpacing = `${lerp(0.48, 0.32, easeOutCubic(endWordP)).toFixed(3)}em`;
+    els.endWord.style.paddingLeft = `${lerp(0.48, 0.32, easeOutCubic(endWordP)).toFixed(3)}em`;
+
+    const endRuleP = easeOutCubic(range(t, 12.75, 13.2));
+    els.endRule.style.width = `${190 * endRuleP}px`;
+    els.endRule.style.opacity = String(range(t, 12.7, 12.9));
+
+    els.endTag.style.opacity = String(range(t, 12.9, 13.3));
+    els.endLine.style.opacity = String(range(t, 13.05, 13.45));
+    els.endUrl.style.opacity = String(range(t, 13.25, 13.7));
+    els.endUrl.style.transform = `translateY(${12 * (1 - easeOutCubic(range(t, 13.25, 13.7)))}px)`;
+    els.endMeta.style.opacity = String(range(t, 13.45, 13.8));
+  }
+
+  window.__duration = D;
+  window.__seek = seek;
+
+  document.fonts.ready.then(() => {
+    seek(0);
+    window.__ready = true;
+    if (!capture) {
+      const start = performance.now();
+      const tick = () => {
+        const t = ((performance.now() - start) / 1000) % D;
+        seek(t);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  });
+</script>
+</body>
+</html>

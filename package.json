@@ -1,0 +1,53 @@
+{
+  "name": "monolith",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MONOLITH — an offline-first personal command center for tasks, habits, deep work, notes and mood.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs",
+    "promo": "node scripts/render-promo.mjs && node scripts/render-gif.mjs",
+    "promo:gif": "node scripts/render-gif.mjs",
+    "screenshots": "node scripts/capture-screens.mjs",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "canvas-confetti": "^1.9.4",
+    "cmdk": "^1.1.1",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "vaul": "^1.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "ffmpeg-static": "^5.3.0",
+    "puppeteer-core": "^26.1.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="MONOLITH">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD198" />
+      <stop offset="0.48" stop-color="#D8B46A" />
+      <stop offset="1" stop-color="#B08E4F" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="#0B1917" />
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" fill="none" stroke="#213B36" stroke-width="1.5" />
+  <rect x="40.75" y="40.75" width="1118.5" height="278.5" fill="none" stroke="#1A302C" stroke-width="1" />
+  <g transform="translate(88 66) scale(4.1)" stroke-linejoin="miter" stroke-linecap="butt" fill="none">
+    <path d="M9.5 45V13.5L24 32.5L38.5 13.5V45" stroke="url(#metal)" stroke-width="8.5" />
+    <path d="M9.5 17V42" stroke="#F4EFE6" stroke-width="1.1" opacity="0.4" />
+    <path d="M38.5 17V42" stroke="#F4EFE6" stroke-width="1.1" opacity="0.4" />
+    <path d="M14.5 20.5L24 33L33.5 20.5" stroke="#F4EFE6" stroke-width="0.9" opacity="0.32" />
+    <path d="M4 48.5H15M33 48.5H44" stroke="url(#metal)" stroke-width="3" />
+    <path d="M6.5 52H15M33 52H41.5" stroke="url(#metal)" stroke-width="1.6" opacity="0.7" />
+  </g>
+  <text x="336" y="186" fill="#F4EFE6" font-family="Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="16">MONOLITH</text>
+  <text x="340" y="232" fill="#89A19C" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="7">OFFLINE-FIRST PERSONAL COMMAND CENTER</text>
+  <rect x="340" y="266" width="72" height="2" fill="#D8B46A" />
+  <text x="432" y="271" fill="#7C948F" font-family="Menlo, Consolas, monospace" font-size="14" letter-spacing="2">TASKS · HABITS · FOCUS · NOTES · MOOD</text>
+  <text x="1074" y="300" fill="#7A6740" font-family="Menlo, Consolas, monospace" font-size="13" text-anchor="end">v1.0</text>
+</svg>

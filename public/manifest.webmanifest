@@ -1,0 +1,56 @@
+{
+  "name": "MONOLITH — Personal Command Center",
+  "short_name": "MONOLITH",
+  "description": "An offline-first command center for tasks, habits, deep work, notes and mood.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1917",
+  "theme_color": "#0E1E1B",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Capture a task",
+      "short_name": "New task",
+      "description": "Open quick capture on Today",
+      "url": "/?action=task",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Start a 25-minute focus",
+      "short_name": "Focus",
+      "description": "Launch Ambient Focus immediately",
+      "url": "/?action=focus",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Habits",
+      "short_name": "Habits",
+      "description": "Open the habit tracker and heatmap",
+      "url": "/?action=habits",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0E1E1B" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="MONOLITH — an offline-first personal command center for tasks, habits, deep work, notes and mood."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>MONOLITH</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0b1917;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #0b1917;
+      }
+      #boot span {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid #213b36;
+        border-top-color: #d8b46a;
+        animation: boot-spin 0.9s linear infinite;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot"><span></span></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
