@@ -4,4 +4,26 @@
     <string name="title_activity_main">MONOLITH</string>
     <string name="package_name">app.monolith</string>
     <string name="custom_url_scheme">app.monolith</string>
+
+    <string name="accessibility_description">Seals distracting apps while a MONOLITH focus session is running. It only checks which app is in the foreground during an active session and never reads screen content or sends data off your device.</string>
+    <string name="focus_channel_name">Focus session</string>
+    <string name="focus_channel_desc">Ongoing focus timer notification</string>
+    <string name="tile_monolith">Monolith Mode</string>
+    <string name="tile_capture">Quick capture</string>
+
+    <string name="widget_description">Today\'s plan with capture, focus and Monolith Mode shortcuts</string>
+    <string name="widget_capture">Capture</string>
+    <string name="widget_focus">Focus</string>
+    <string name="widget_monolith">Monolith</string>
+    <string name="widget_no_tasks">No tasks today</string>
+    <string name="widget_monolith_minutes">Sealed focus session</string>
+
+    <string name="shortcut_monolith_short">Monolith</string>
+    <string name="shortcut_monolith_long">Start Monolith Mode</string>
+    <string name="shortcut_capture_short">Capture</string>
+    <string name="shortcut_capture_long">Quick capture</string>
+    <string name="shortcut_wrapped_short">Wrapped</string>
+    <string name="shortcut_wrapped_long">Share your Wrapped</string>
+    <string name="shortcut_receipt_short">Receipt</string>
+    <string name="shortcut_receipt_long">Share offline receipt</string>
 </resources>

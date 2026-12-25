@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie'
+import { isDemoMode } from '../utils/demo'
 
 export type Priority = 'high' | 'med' | 'low'
 export type HabitType = 'boolean' | 'numeric' | 'timed'
@@ -53,6 +54,8 @@ export interface HabitLog {
   value: number
   completed: boolean
   updatedAt: number
+  /** True when the day was restored with the gentle repair action. */
+  repaired?: boolean
 }
 
 export interface Note {
@@ -77,6 +80,8 @@ export interface FocusSession {
   endedAt: number
   /** YYYY-MM-DD */
   date: string
+  /** True when the session ran inside Monolith Mode. */
+  monolith?: boolean
 }
 
 export interface MoodLog {
@@ -97,7 +102,7 @@ export class MonolithDB extends Dexie {
   moodLogs!: Table<MoodLog, number>
 
   constructor() {
-    super('monolith')
+    super(isDemoMode() ? 'monolith-demo' : 'monolith')
     this.version(1).stores({
       tasks: '++id, done, due, priority, parentId, order, createdAt, completedAt',
       habits: '++id, order, archived',

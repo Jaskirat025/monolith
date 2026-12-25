@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { AnimatePresence, motion } from 'motion/react'
 import {
@@ -6,8 +6,12 @@ import {
   Check,
   CornerDownLeft,
   Flame,
+  Lock,
   Moon,
   Plus,
+  QrCode,
+  ReceiptText,
+  Share2,
   Sparkles,
   Timer,
 } from 'lucide-react'
@@ -46,7 +50,21 @@ const sortTasks = (a: Task, b: Task): number => {
 }
 
 export function TodayView() {
-  const { startTimer, setAmbientOpen, setTab, profileName, t, tp, locale } = useApp()
+  const {
+    startTimer,
+    setAmbientOpen,
+    setTab,
+    profileName,
+    t,
+    tp,
+    locale,
+    startMonolithMode,
+    monolithMinutes,
+    setShareMode,
+    setCardOpen,
+    captureDraft,
+    clearCapture,
+  } = useApp()
   const tasks = useLiveQuery(() => db.tasks.toArray(), [], [] as Task[])
   const habits = useLiveQuery(() => db.habits.orderBy('order').toArray(), [], [] as Habit[])
   const logs = useLiveQuery(() => db.habitLogs.toArray(), [], [])
@@ -57,6 +75,14 @@ export function TodayView() {
   const [sheetOpen, setSheetOpen] = useState(false)
   const [sheetTask, setSheetTask] = useState<Task | null>(null)
   const [reviewOpen, setReviewOpen] = useState(() => isSunday(new Date()))
+  const omniRef = useRef<HTMLInputElement | null>(null)
+
+  useEffect(() => {
+    if (!captureDraft) return
+    setOmni(captureDraft.text)
+    clearCapture()
+    window.setTimeout(() => omniRef.current?.focus(), 60)
+  }, [captureDraft, clearCapture])
 
   const today = todayKey()
   const tomorrow = toKey(addDays(new Date(), 1))
@@ -288,6 +314,38 @@ export function TodayView() {
         </div>
       </header>
 
+      <div className="monolith-cta">
+        <div className="monolith-cta-copy">
+          <span className="monolith-cta-eyebrow">
+            <Lock size={12} strokeWidth={1.9} /> {t('today.monolithTitle')}
+          </span>
+          <p className="monolith-cta-body">
+            {t('today.monolithBody', { minutes: monolithMinutes })}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn btn--primary monolith-cta-btn"
+          onClick={() => startMonolithMode()}
+        >
+          {t('today.startMonolith', { minutes: monolithMinutes })}
+        </button>
+        <div className="monolith-cta-links">
+          <button type="button" className="quick-action" onClick={() => setShareMode('week')}>
+            <Share2 size={13} strokeWidth={1.8} /> {t('today.shareWeek')}
+          </button>
+          <button type="button" className="quick-action" onClick={() => setShareMode('year')}>
+            <Sparkles size={13} strokeWidth={1.8} /> {t('today.shareWrapped')}
+          </button>
+          <button type="button" className="quick-action" onClick={() => setShareMode('receipt')}>
+            <ReceiptText size={13} strokeWidth={1.8} /> {t('today.shareReceipt')}
+          </button>
+          <button type="button" className="quick-action" onClick={() => setCardOpen(true)}>
+            <QrCode size={13} strokeWidth={1.8} /> {t('today.focusCard')}
+          </button>
+        </div>
+      </div>
+
       <form
         className="omni"
         onSubmit={(event) => {
@@ -298,6 +356,7 @@ export function TodayView() {
         <div className="omni-row">
           <Plus size={18} strokeWidth={1.6} className="omni-plus" aria-hidden="true" />
           <input
+            ref={omniRef}
             className="omni-input"
             value={omni}
             onChange={(event) => setOmni(event.target.value)}

@@ -5,9 +5,13 @@ import {
   Download,
   Flame,
   ListChecks,
+  Lock,
   NotebookPen,
   Plus,
+  QrCode,
+  ReceiptText,
   Settings,
+  Share2,
   Star,
   Timer,
 } from 'lucide-react'
@@ -32,6 +36,9 @@ export function CommandPalette() {
     setTheme,
     locale,
     t,
+    startMonolithMode,
+    setShareMode,
+    setCardOpen,
   } = useApp()
   const [query, setQuery] = useState('')
 
@@ -204,6 +211,56 @@ export function CommandPalette() {
                     onSelect={startFocus}
                   >
                     <Timer size={15} strokeWidth={1.6} /> {t('palette.startFocus')}
+                  </Command.Item>
+                  <Command.Item
+                    className="cmdk-item"
+                    value={`monolith mode ${t('palette.startMonolith')}`}
+                    onSelect={() => {
+                      close()
+                      startMonolithMode()
+                    }}
+                  >
+                    <Lock size={15} strokeWidth={1.6} /> {t('palette.startMonolith')}
+                  </Command.Item>
+                  <Command.Item
+                    className="cmdk-item"
+                    value={`share week ${t('palette.shareWeek')}`}
+                    onSelect={() => {
+                      close()
+                      setShareMode('week')
+                    }}
+                  >
+                    <Share2 size={15} strokeWidth={1.6} /> {t('palette.shareWeek')}
+                  </Command.Item>
+                  <Command.Item
+                    className="cmdk-item"
+                    value={`share wrapped ${t('palette.shareWrapped')}`}
+                    onSelect={() => {
+                      close()
+                      setShareMode('year')
+                    }}
+                  >
+                    <Share2 size={15} strokeWidth={1.6} /> {t('palette.shareWrapped')}
+                  </Command.Item>
+                  <Command.Item
+                    className="cmdk-item"
+                    value={`offline receipt ${t('palette.shareReceipt')}`}
+                    onSelect={() => {
+                      close()
+                      setShareMode('receipt')
+                    }}
+                  >
+                    <ReceiptText size={15} strokeWidth={1.6} /> {t('palette.shareReceipt')}
+                  </Command.Item>
+                  <Command.Item
+                    className="cmdk-item"
+                    value={`qr nfc card ${t('palette.focusCard')}`}
+                    onSelect={() => {
+                      close()
+                      setCardOpen(true)
+                    }}
+                  >
+                    <QrCode size={15} strokeWidth={1.6} /> {t('palette.focusCard')}
                   </Command.Item>
                   <Command.Item
                     className="cmdk-item"

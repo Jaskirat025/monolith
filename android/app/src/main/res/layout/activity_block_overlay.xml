@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/monolith_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="28dp">
+
+    <ImageView
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_lock"
+        android:tint="@color/monolith_gold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.22"
+        android:text="MONOLITH MODE"
+        android:textColor="@color/monolith_gold"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/overlay_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:text="Monolith Mode is active"
+        android:textColor="@color/monolith_text"
+        android:textSize="25sp" />
+
+    <TextView
+        android:id="@+id/overlay_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:text="This app is sealed until your focus session ends."
+        android:textColor="@color/monolith_muted"
+        android:textSize="14sp" />
+
+    <FrameLayout
+        android:id="@+id/overlay_hold"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_hold"
+        android:clickable="true"
+        android:focusable="true">
+
+        <View
+            android:id="@+id/overlay_hold_fill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_hold_fill" />
+
+        <TextView
+            android:id="@+id/overlay_hold_label"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="Hold to unlock"
+            android:textColor="@color/monolith_text"
+            android:textSize="13sp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/overlay_emergency"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_button_outline"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:text="Emergency unlock"
+        android:textColor="@color/monolith_gold"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/overlay_back"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_button_gold"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:text="Back to focus"
+        android:textColor="#10201C"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/overlay_home"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="Go to home screen"
+        android:textColor="@color/monolith_muted"
+        android:textSize="12sp" />
+</LinearLayout>

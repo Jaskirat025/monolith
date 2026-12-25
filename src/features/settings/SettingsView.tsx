@@ -15,6 +15,8 @@ import { checkToken, lastSyncLabel, pullFromGist, pushToGist, readGistCredential
 import { splitInlineCode } from '../../i18n'
 import { useApp } from '../../store'
 import { THEMES } from '../../utils/themes'
+import { DeepFocusSettings } from './DeepFocusSettings'
+import { ShareInteropSettings } from './ShareInteropSettings'
 
 interface SettingsViewProps {
   open: boolean
@@ -202,6 +204,8 @@ export function SettingsView({ open, onClose }: SettingsViewProps) {
           <LanguagePicker />
         </section>
 
+        <DeepFocusSettings active={open} />
+
         <section className="settings-section">
           <h3 className="settings-heading">
             <Database size={14} strokeWidth={1.7} /> {t('settings.localData')}
@@ -235,6 +239,8 @@ export function SettingsView({ open, onClose }: SettingsViewProps) {
             </button>
           </div>
         </section>
+
+        <ShareInteropSettings />
 
         <section className="settings-section">
           <h3 className="settings-heading">

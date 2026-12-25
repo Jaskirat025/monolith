@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Scelle les applications distrayantes pendant une session de concentration MONOLITH. Il vérifie uniquement quelle application est au premier plan pendant une session active et ne lit jamais le contenu de l’écran ni n’envoie de données hors de votre appareil.</string>
+    <string name="focus_channel_name">Session de concentration</string>
+    <string name="focus_channel_desc">Notification du minuteur de concentration en cours</string>
+    <string name="tile_monolith">Monolith Mode</string>
+    <string name="tile_capture">Capture rapide</string>
+    <string name="widget_description">Le programme du jour avec raccourcis capture, concentration et Monolith Mode</string>
+    <string name="widget_capture">Capturer</string>
+    <string name="widget_focus">Concentration</string>
+    <string name="widget_monolith">Monolith</string>
+    <string name="widget_no_tasks">Aucune tâche aujourd’hui</string>
+    <string name="widget_monolith_minutes">Session de concentration scellée</string>
+    <string name="shortcut_monolith_short">Monolith</string>
+    <string name="shortcut_monolith_long">Lancer Monolith Mode</string>
+    <string name="shortcut_capture_short">Capturer</string>
+    <string name="shortcut_capture_long">Capture rapide</string>
+    <string name="shortcut_wrapped_short">Wrapped</string>
+    <string name="shortcut_wrapped_long">Partager votre Wrapped</string>
+    <string name="shortcut_receipt_short">Reçu</string>
+    <string name="shortcut_receipt_long">Partager le reçu hors ligne</string>
+</resources>

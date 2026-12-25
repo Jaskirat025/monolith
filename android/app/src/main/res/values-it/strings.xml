@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Sigilla le app che distraggono mentre è in corso una sessione di concentrazione MONOLITH. Controlla solo quale app è in primo piano durante una sessione attiva e non legge mai il contenuto dello schermo né invia dati fuori dal dispositivo.</string>
+    <string name="focus_channel_name">Sessione di concentrazione</string>
+    <string name="focus_channel_desc">Notifica del timer di concentrazione in corso</string>
+    <string name="tile_monolith">Monolith Mode</string>
+    <string name="tile_capture">Cattura rapida</string>
+    <string name="widget_description">Il piano di oggi con scorciatoie per cattura, focus e Monolith Mode</string>
+    <string name="widget_capture">Cattura</string>
+    <string name="widget_focus">Focus</string>
+    <string name="widget_monolith">Monolith</string>
+    <string name="widget_no_tasks">Nessuna attività oggi</string>
+    <string name="widget_monolith_minutes">Sessione di concentrazione sigillata</string>
+    <string name="shortcut_monolith_short">Monolith</string>
+    <string name="shortcut_monolith_long">Avvia Monolith Mode</string>
+    <string name="shortcut_capture_short">Cattura</string>
+    <string name="shortcut_capture_long">Cattura rapida</string>
+    <string name="shortcut_wrapped_short">Wrapped</string>
+    <string name="shortcut_wrapped_long">Condividi il tuo Wrapped</string>
+    <string name="shortcut_receipt_short">Ricevuta</string>
+    <string name="shortcut_receipt_long">Condividi la ricevuta offline</string>
+</resources>

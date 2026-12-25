@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { motion } from 'motion/react'
-import { Check, Minus, Moon, Plus, Snowflake, Timer } from 'lucide-react'
+import { Check, Heart, Minus, Moon, Plus, Snowflake, Timer } from 'lucide-react'
 import { toast } from 'sonner'
 import { db, type Habit } from '../../db/database'
 import { buildActivityIndex, computeStreak, habitStreak } from '../../utils/streakEngine'
@@ -15,6 +15,7 @@ import { HabitRing } from './HabitRing'
 import { HabitSheet } from './HabitSheet'
 import { HABIT_ICONS } from './habitIcons'
 import { habitLabel, progressFor, stepHabit, toggleHabit } from './habitActions'
+import { canRepairYesterday, habitStrength, repairYesterday } from '../../utils/habitStrength'
 
 export function HabitsView() {
   const { startTimer, setAmbientOpen, t, tp, locale } = useApp()
@@ -93,6 +94,20 @@ export function HabitsView() {
     setAmbientOpen(true)
   }
 
+  const onRepair = async (habit: Habit) => {
+    const result = await repairYesterday(habit, logs, today)
+    if (result.repaired) {
+      playChime('tap')
+      toast.success(t('habits.repairedTitle'), {
+        description: t('habits.repairedDesc', { name: habit.name }),
+      })
+    } else if (result.reason === 'recent') {
+      toast.info(t('habits.repairWeekly'))
+    } else {
+      toast.info(t('habits.repairUnavailable'))
+    }
+  }
+
   return (
     <section className="view">
       <header className="view-head view-head--actions">
@@ -147,6 +162,9 @@ export function HabitsView() {
           const completed = Boolean(log?.completed)
           const progress = progressFor(habit, log)
           const currentStreak = habitStreak(habit.id as number, logs, today)
+          const strength = habitStrength(habit, logs, today)
+          const strengthPercent = Math.round(strength * 100)
+          const repairAvailable = canRepairYesterday(habit, logs, today)
 
           return (
             <motion.article
@@ -247,6 +265,28 @@ export function HabitsView() {
                     </span>
                   )
                 })}
+              </div>
+
+              <div className="habit-strength-row">
+                <span className="habit-strength-label">{t('habits.strength')}</span>
+                <div
+                  className="habit-strength-bar"
+                  role="img"
+                  aria-label={t('habits.strengthAria', { name: habit.name, percent: strengthPercent })}
+                >
+                  <span style={{ width: `${strengthPercent}%` }} />
+                </div>
+                <span className="habit-strength-value">{strengthPercent}%</span>
+                {repairAvailable ? (
+                  <button
+                    type="button"
+                    className="habit-repair"
+                    onClick={() => void onRepair(habit)}
+                    title={t('habits.repairHint')}
+                  >
+                    <Heart size={11} strokeWidth={1.9} /> {t('habits.repair')}
+                  </button>
+                ) : null}
               </div>
             </motion.article>
           )

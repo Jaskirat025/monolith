@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_monolith"
+        android:shortcutId="monolith"
+        android:shortcutLongLabel="@string/shortcut_monolith_long"
+        android:shortcutShortLabel="@string/shortcut_monolith_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="app.monolith.MainActivity"
+            android:targetPackage="app.monolith">
+            <extra
+                android:name="monolith_action"
+                android:value="monolith" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_capture"
+        android:shortcutId="capture"
+        android:shortcutLongLabel="@string/shortcut_capture_long"
+        android:shortcutShortLabel="@string/shortcut_capture_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="app.monolith.MainActivity"
+            android:targetPackage="app.monolith">
+            <extra
+                android:name="monolith_action"
+                android:value="capture" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_stat_monolith"
+        android:shortcutId="wrapped"
+        android:shortcutLongLabel="@string/shortcut_wrapped_long"
+        android:shortcutShortLabel="@string/shortcut_wrapped_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="app.monolith.MainActivity"
+            android:targetPackage="app.monolith">
+            <extra
+                android:name="monolith_action"
+                android:value="wrapped" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_stat_monolith"
+        android:shortcutId="receipt"
+        android:shortcutLongLabel="@string/shortcut_receipt_long"
+        android:shortcutShortLabel="@string/shortcut_receipt_short">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetClass="app.monolith.MainActivity"
+            android:targetPackage="app.monolith">
+            <extra
+                android:name="monolith_action"
+                android:value="receipt" />
+        </intent>
+    </shortcut>
+</shortcuts>

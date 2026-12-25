@@ -1,4 +1,5 @@
 import { STORAGE_KEYS, readString, writeString } from '../utils/storage'
+import { urlLocaleParam } from '../utils/demo'
 
 export const LOCALES = ['en', 'it', 'es', 'fr', 'de', 'pt'] as const
 
@@ -32,7 +33,9 @@ export const detectLocale = (): Locale => {
 }
 
 export const readLocale = (): Locale =>
-  normalizeLocale(readString(STORAGE_KEYS.locale)) ?? detectLocale()
+  normalizeLocale(urlLocaleParam()) ??
+  normalizeLocale(readString(STORAGE_KEYS.locale)) ??
+  detectLocale()
 
 export const writeLocale = (locale: Locale): void => {
   writeString(STORAGE_KEYS.locale, locale)

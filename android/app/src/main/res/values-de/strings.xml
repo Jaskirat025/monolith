@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Versiegelt ablenkende Apps während einer laufenden MONOLITH-Fokus-Sitzung. Es wird nur geprüft, welche App während einer aktiven Sitzung im Vordergrund ist; Bildschirminhalte werden nie gelesen und keine Daten vom Gerät gesendet.</string>
+    <string name="focus_channel_name">Fokus-Sitzung</string>
+    <string name="focus_channel_desc">Laufende Benachrichtigung des Fokus-Timers</string>
+    <string name="tile_monolith">Monolith Mode</string>
+    <string name="tile_capture">Schnellerfassung</string>
+    <string name="widget_description">Der heutige Plan mit Schnellzugriffen für Erfassen, Fokus und Monolith Mode</string>
+    <string name="widget_capture">Erfassen</string>
+    <string name="widget_focus">Fokus</string>
+    <string name="widget_monolith">Monolith</string>
+    <string name="widget_no_tasks">Heute keine Aufgaben</string>
+    <string name="widget_monolith_minutes">Versiegelte Fokus-Sitzung</string>
+    <string name="shortcut_monolith_short">Monolith</string>
+    <string name="shortcut_monolith_long">Monolith Mode starten</string>
+    <string name="shortcut_capture_short">Erfassen</string>
+    <string name="shortcut_capture_long">Schnellerfassung</string>
+    <string name="shortcut_wrapped_short">Wrapped</string>
+    <string name="shortcut_wrapped_long">Wrapped teilen</string>
+    <string name="shortcut_receipt_short">Beleg</string>
+    <string name="shortcut_receipt_long">Offline-Beleg teilen</string>
+</resources>

@@ -8,7 +8,7 @@
   <a href="./README.md">English</a> · <a href="./README.it.md">Italiano</a>
 </p>
 
-MONOLITH è un'app Android offline-first e una PWA installabile per attività, abitudini, sessioni di concentrazione, note e umore. Parte con un database vuoto, al primo avvio chiede il tuo nome, la lingua e il tema, e tiene tutti i dati sul tuo dispositivo. L'interfaccia è disponibile in inglese, italiano, spagnolo, francese, tedesco e portoghese. Non ci sono account né server: l'app usa la rete solo se attivi la sincronizzazione opzionale con GitHub Gist.
+MONOLITH è un'app Android offline-first e una PWA installabile per attività, abitudini, sessioni di concentrazione, note e umore. Parte con un database vuoto, al primo avvio chiede il tuo nome, la lingua e il tema, e tiene tutti i dati sul tuo dispositivo. L'interfaccia è disponibile in inglese, italiano, spagnolo, francese, tedesco e portoghese. Non ci sono account, cloud né telemetria: l'app usa la rete solo se attivi la sincronizzazione opzionale con GitHub Gist. Una demo pubblica usa e getta è disponibile su `?demo=1` o `/demo`.
 
 <p align="center">
   <img alt="Licenza: Apache 2.0" src="https://img.shields.io/badge/License-Apache--2.0-C9A227?style=flat-square" />
@@ -48,10 +48,33 @@ Da sinistra a destra: configurazione iniziale, Oggi, Attività, Abitudini e Note
 - Al primo avvio l'app chiede il tuo nome, ti fa scegliere una delle sei lingue (English, Italiano, Español, Français, Deutsch, Português) e il tema Midnight Emerald o Pure OLED. La lingua viene rilevata dal dispositivo e può essere cambiata in qualsiasi momento dalle Impostazioni. Non c'è nulla di precaricato, ma puoi caricare i dati di esempio dalle Impostazioni se vuoi esplorare l'app.
 - Interfaccia, date, formati numerici, token della barra omni e dati di esempio sono localizzati. Cambiare lingua aggiorna l'app immediatamente.
 - Le attività supportano sotto-attività annidate, priorità, tag, scadenze e orari, ricorrenze, azioni con swipe, riordino tramite trascinamento, timer Pomodoro e Ambient Focus a schermo intero.
-- Le abitudini possono essere di tipo check, numerico o a tempo. Ognuna ha un anello di progresso, conteggio delle serie, freeze per proteggere la serie e una heatmap di 52 settimane.
+- Le abitudini possono essere di tipo check, numerico o a tempo. Ognuna ha un anello di progresso, conteggio delle serie, freeze per proteggere la serie, una heatmap di 52 settimane e un punteggio di forza delicato (completamento ponderato esponenzialmente su un massimo di 365 giorni). Un ieri saltato può essere riparato una volta per settimana scorrevole.
 - Le note supportano checklist Markdown, pin, ricerca e una striscia calendario. Una nota o una voce di checklist può essere promossa ad attività.
 - La barra di acquisizione rapida di Oggi riconosce token naturali come `#tag`, `!high`, `today 18:00` e `every day`. La palette dei comandi si apre con <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd>.
+- **Deep Focus e Monolith Mode.** Ambient Focus offre sessioni da 25/40/60/90 minuti e paesaggi sonori procedurali senza asset (rumore marrone, pioggia, camino, drone profondo) sintetizzati con la Web Audio API. Monolith Mode (40 minuti di default) sigilla la sessione: Escape e le uscite accidentali vengono ignorati, e pausa, fine, azzeramento o chiusura richiedono una pressione prolungata deliberata di 4 secondi. Su Android può anche sigillare le app che distraggono, attivare Non disturbare e mostrare un sigillo a schermo intero con uno o due sblocchi di emergenza da 5 minuti per sessione.
+- **Card da condividere, Wrapped e promessa di focus.** Genera un riepilogo Settimana, il Wrapped annuale, la Promessa di focus o la ricevuta offline in stile scontrino termico interamente sul dispositivo come immagini PNG, poi condividile tramite il foglio di condivisione Android, la Web Share API o il download. Una card QR/NFC stampabile avvia Monolith Mode con `monolith://focus?min=N&monolith=1` su Android, oppure un link web in qualsiasi browser.
+- **Interoperabilità.** Esporta Markdown, CSV e note pronti per Obsidian in uno ZIP, e le attività con scadenza come calendario `.ics`. Importa file `.md`, `.markdown`, `.txt`, `.csv` e `.zip` da Notion, Obsidian, Todoist o TickTick; le importazioni si aggiungono con protezione dai duplicati e non lasciano mai il dispositivo.
+- **Demo pubblica.** Apri `?demo=1` o `/demo` per esplorare con dati di esempio in una sandbox completamente separata (con un proprio database IndexedDB e un namespace di archiviazione localizzato) che non tocca mai l'app reale; aggiungi `?lang=it` (o `en`, `es`, `fr`, `de`, `pt`) per demo localizzate condivisibili.
+- **Extra Android.** L'app Android aggiunge un widget per la schermata Home con il piano di oggi, una destinazione di condivisione per acquisire testo, riquadri Quick Settings per Monolith Mode e cattura rapida, scorciatoie del launcher, una notifica in primo piano del timer di concentrazione e il livello di sigillo delle app. La PWA funziona comunque con tutte le funzioni non native.
 - I dati restano sul dispositivo. Esportazione/importazione JSON e sincronizzazione opzionale con GitHub Gist sono disponibili nelle Impostazioni.
+
+## Deep Focus e Monolith Mode
+
+Ambient Focus è il timer a schermo intero disponibile su Android e sul web. I paesaggi sonori sono sintetizzati localmente (nessun file audio, nessuna rete) e le sessioni possono durare 25, 40, 60 o 90 minuti. Monolith Mode è la variante sigillata: usa la durata configurata (40 minuti di default), ignora <kbd>Esc</kbd> e le uscite accidentali, e richiede una pressione prolungata di 4 secondi per pausa, fine, azzeramento e chiusura.
+
+Su Android, Monolith Mode può inoltre:
+
+- sigillare le app scelte dal selettore delle app avviabili mentre la sessione è attiva, mostrando un sigillo MONOLITH a schermo intero che richiede una pressione di 4 secondi o uno sblocco di emergenza (1–2 per sessione, ciascuno con 5 minuti di tolleranza);
+- attivare Non disturbare quando l'accesso ai criteri di notifica è concesso, e ripristinarlo dopo;
+- mantenere una notifica in corso con il tempo di concentrazione rimanente tramite un servizio in primo piano.
+
+Queste funzioni native sono opzionali e usano solo dati locali:
+
+- **Servizio di accessibilità.** `AppBlockerAccessibilityService` controlla quale pacchetto è in primo piano solo mentre una sessione di concentrazione è attiva e apre l'overlay di sigillo se quel pacchetto è nella tua lista bloccata. Non legge mai il contenuto dello schermo, i tasti premuti o le notifiche e non invia nulla fuori dal dispositivo. Attivalo da Impostazioni Android → Accessibilità; l'app fornisce il collegamento.
+- **Accesso a Non disturbare.** Richiesto tramite l'accesso ai criteri di notifica e attivato solo mentre Monolith Mode è in esecuzione.
+- **Notifiche.** Android 13+ chiede il permesso per le notifiche così da poter mostrare la notifica in corso del timer di concentrazione.
+
+L'app scopre le app avviabili tramite una dichiarazione standard `<queries>` del launcher e non richiede `QUERY_ALL_PACKAGES`. Senza questi permessi, o sul web/PWA, tutto il resto continua a funzionare e le Impostazioni spiegano quali controlli sono solo per Android.
 
 ## Lingue
 
@@ -88,9 +111,11 @@ Token canonici: `#tag` · `!high` `!med` `!low` · `today` `tomorrow` · `HH:MM`
 
 ## Android
 
-L'ultimo APK firmato è allegato alle [GitHub Releases](https://github.com/Jaskirat025/monolith/releases/latest). Richiede Android 8.0 o successivo. Copia l'APK sul telefono e aprilo; consenti l'installazione da questa origine se Android lo chiede. L'app funziona completamente offline.
+L'ultimo APK firmato (versione 1.1.0, versionCode 2) è allegato alle [GitHub Releases](https://github.com/Jaskirat025/monolith/releases/latest). Richiede Android 8.0 o successivo. Copia l'APK sul telefono e aprilo; consenti l'installazione da questa origine se Android lo chiede. L'app funziona completamente offline.
 
-Il progetto è una PWA Vite/React avvolta con Capacitor 9 (`android/`). La WebView carica gli asset web inclusi nel pacchetto, quindi a runtime non serve alcun server.
+Il progetto è una PWA Vite/React avvolta con Capacitor 9 (`android/`). La WebView carica gli asset web inclusi nel pacchetto, quindi a runtime non serve alcun server. Il plugin Capacitor personalizzato `MonolithNative` collega lo store web al livello Java: sigillo delle app, servizio di concentrazione in primo piano, Non disturbare, aggiornamento del widget, azioni di avvio in sospeso (destinazione di condivisione, deep link, extra di widget/riquadri/scorciatoie) e foglio di condivisione file. La build web/PWA tratta ogni chiamata nativa come un no-op sicuro.
+
+Le porte d'ingresso Android includono il widget per la schermata Home, i riquadri Quick Settings per Monolith Mode e la cattura rapida, le scorciatoie del launcher (Monolith, Cattura, Wrapped, Ricevuta), la destinazione di condivisione testo e lo schema deep link `monolith://` (`monolith://focus?min=40&monolith=1`, `monolith://wrapped`, `monolith://receipt`, `monolith://share?text=...`).
 
 ### Compilazione dai sorgenti
 
@@ -126,7 +151,7 @@ keyPassword=your-key-password
 
 Esegui `cd android && ./gradlew assembleRelease`. L'APK firmato viene scritto in `android/app/build/outputs/apk/release/app-release.apk`. Conserva una copia del file `.jks` e delle password, perché Android accetta aggiornamenti solo firmati con la stessa chiave.
 
-Installa un APK su un telefono collegato con `adb install -r MONOLITH-1.0.0.apk`.
+Installa un APK su un telefono collegato con `adb install -r MONOLITH-1.1.0.apk`.
 
 ## Web / PWA
 
@@ -139,24 +164,33 @@ npm run preview
 
 Apri la build di produzione sul telefono e scegli **Aggiungi alla schermata Home**. Il manifest include scorciatoie per acquisire un'attività, avviare una sessione di concentrazione da 25 minuti e aprire le abitudini.
 
+### Demo pubblica
+
+Aggiungi `?demo=1` oppure apri `/demo` su qualsiasi deployment — per esempio `https://your-host/?demo=1&lang=it` o `https://your-host/demo?lang=fr` — per aprire una sandbox usa e getta con dati di esempio. Salta la configurazione iniziale, carica un set di esempio localizzato una volta per giorno locale, usa un proprio database IndexedDB (`monolith-demo`) e il namespace localStorage `monolith.demo.*`, e mostra un banner con il pulsante **Apri app pulita**. L'app reale parte sempre vuota e non viene mai modificata dalla demo. I valori `lang` supportati sono `en`, `it`, `es`, `fr`, `de` e `pt`.
+
 ## Archiviazione e backup
 
-- I contenuti sono salvati in un database IndexedDB chiamato `monolith`, gestito con Dexie. Nome del profilo, lingua, tema, timer e credenziali di sincronizzazione sono conservati in `localStorage` sullo stesso dispositivo.
+- I contenuti sono salvati in un database IndexedDB chiamato `monolith`, gestito con Dexie. Nome del profilo, lingua, tema, timer, suono ambientale, preferenze di concentrazione (app bloccate, durata Monolith, sblocchi di emergenza) e credenziali di sincronizzazione sono conservati in `localStorage` sullo stesso dispositivo.
 - **Esporta** crea `monolith-backup-YYYY-MM-DD-HHMM.json` con tutte e sei le tabelle e le preferenze, inclusi nome, lingua e tema.
 - **Importa** convalida il file prima di sostituire i dati locali e segnala gli errori se il file non è valido.
 - **Sincronizzazione Gist** è opzionale. Crea un token GitHub con lo scope `gist`, lascia vuoto l'ID Gist al primo push, poi copia l'ID restituito sugli altri dispositivi. Token e ID restano in `localStorage`.
+- **Esportazioni di interoperabilità** (ZIP Markdown/CSV e ICS) sono separate dai backup JSON e pensate per Obsidian, Notion, fogli di calcolo e calendari; la cartella `notes/` dello ZIP è pronta da aprire come vault Obsidian.
 - **Cancella tutti i dati** svuota il database. **Carica dati di esempio** nelle Impostazioni lo riempie con attività, abitudini, note e cronologia di esempio nella lingua selezionata.
+- **Modalità demo** usa un database separato `monolith-demo` e chiavi di archiviazione `monolith.demo.*`, così non si mescola mai ai dati reali.
 
 ## Struttura del progetto
 
 ```text
-src/        App React, database Dexie, funzionalità e stili
-src/i18n/   Cataloghi dei messaggi, rilevamento lingua e dati di esempio localizzati
-android/    Progetto Android Capacitor
-promo/      Sorgente della video promo e font
-docs/       Banner, screenshot e asset promo renderizzati
-scripts/    Script per icone, screenshot, promo e GIF
-public/     Icone PWA e manifest
+src/            App React, database Dexie, funzionalità, store e stili
+src/components/ UI riutilizzabile, Ambient Focus, card da condividere, card QR/NFC, sblocco lento
+src/features/   Viste Oggi, attività, abitudini, note e impostazioni
+src/utils/      Bridge nativo, canvas card, interoperabilità (ZIP/CSV/ICS), forza abitudini, audio ambientale, demo/storage
+src/i18n/       Cataloghi dei messaggi, rilevamento lingua e dati di esempio localizzati
+android/        Progetto Android Capacitor (livello Java nativo in android/app/src/main/java/app/monolith)
+promo/          Sorgente della video promo e font
+docs/           Banner, screenshot e asset promo renderizzati
+scripts/        Script per icone, screenshot, promo e GIF
+public/         Icone PWA e manifest
 ```
 
 Design token e regole UI sono documentati in [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).

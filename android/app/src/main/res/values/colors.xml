@@ -5,4 +5,9 @@
     <color name="colorAccent">#D8B46A</color>
     <color name="monolith_background">#0B1917</color>
     <color name="monolith_chrome">#0E1E1B</color>
+    <color name="monolith_surface">#122421</color>
+    <color name="monolith_line">#2B4A44</color>
+    <color name="monolith_gold">#D8B46A</color>
+    <color name="monolith_text">#F4EFE6</color>
+    <color name="monolith_muted">#89A19C</color>
 </resources>

@@ -1,6 +1,7 @@
 import { db, type FocusSession, type Habit, type HabitLog, type MoodLog, type Note, type Task } from './database'
-import { addDays, toKey } from '../utils/date'
-import { writeRestDays } from '../utils/storage'
+import { addDays, toKey, todayKey } from '../utils/date'
+import { STORAGE_KEYS, readString, writeRestDays, writeString } from '../utils/storage'
+import { isDemoMode } from '../utils/demo'
 import { sampleContent } from '../i18n/sample'
 import type { Locale } from '../i18n'
 
@@ -375,4 +376,26 @@ export async function clearAllData(): Promise<void> {
 export async function loadSampleData(locale: Locale = 'en'): Promise<void> {
   await clearAllData()
   await seedSampleContent(locale)
+}
+
+let demoSeeding: Promise<void> | null = null
+
+/**
+ * Public demo: seeds the isolated demo database once per local day.
+ * The promise is shared so React StrictMode double-effects cannot seed twice.
+ */
+export function ensureDemoData(locale: Locale): Promise<void> {
+  if (!isDemoMode()) return Promise.resolve()
+  if (demoSeeding) return demoSeeding
+  demoSeeding = (async () => {
+    const today = todayKey()
+    const seeded = readString(STORAGE_KEYS.demoSeed)
+    const count = await db.tasks.count()
+    if (seeded === today && count > 0) return
+    await loadSampleData(locale)
+    writeString(STORAGE_KEYS.demoSeed, today)
+  })().finally(() => {
+    demoSeeding = null
+  })
+  return demoSeeding
 }
