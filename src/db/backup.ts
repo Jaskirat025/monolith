@@ -146,7 +146,6 @@ const assertMood = (value: unknown, locale: Locale): void => {
   }
 }
 
-/** Schema validation with precise, user-facing errors. */
 export function assertBackup(value: unknown, locale: Locale = 'en'): BackupPayload {
   if (!isRecord(value) || value.app !== 'monolith' || !isRecord(value.data)) {
     throw new Error(translate(locale, 'backup.error.notBackup'))

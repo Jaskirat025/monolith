@@ -6,11 +6,6 @@ export interface TaskStateChange {
   completedAt: number | null
 }
 
-/**
- * Toggles a task and keeps parents and children coherent:
- * completing a parent closes its open sub-tasks, and closing the last
- * sub-task closes the parent.
- */
 export async function toggleTask(task: Task): Promise<TaskStateChange[]> {
   if (!task.id) return []
   const id = task.id
@@ -56,7 +51,6 @@ export async function applyTaskStates(states: TaskStateChange[]): Promise<void> 
   })
 }
 
-/** Undo helper: restores the previous done state for each changed task. */
 export async function revertTaskStates(states: TaskStateChange[]): Promise<void> {
   await applyTaskStates(
     states.map((state) => ({

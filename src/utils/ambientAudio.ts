@@ -1,7 +1,3 @@
-/**
- * Zero-asset procedural ambient soundscapes for Ambient Focus.
- * Everything is synthesized with the Web Audio API: no files, no network.
- */
 import { getAudioContext } from './sound'
 import type { AmbientSoundId } from './storage'
 
@@ -110,7 +106,6 @@ const build = (ctx: AudioContext, kind: Exclude<AmbientSoundId, 'off'>, next: En
     low.start()
     next.sources.push(low)
 
-    // Distant droplets: tiny filtered noise bursts at irregular intervals.
     const droplets = () => {
       if (!state) return
       const burst = ctx.createBufferSource()
@@ -134,7 +129,6 @@ const build = (ctx: AudioContext, kind: Exclude<AmbientSoundId, 'off'>, next: En
           dripGain.disconnect()
           dripFilter.disconnect()
         } catch {
-          /* already gone */
         }
         droplets()
       }, 220 + Math.random() * 900)
@@ -182,7 +176,6 @@ const build = (ctx: AudioContext, kind: Exclude<AmbientSoundId, 'off'>, next: En
           gain.disconnect()
           filter.disconnect()
         } catch {
-          /* already gone */
         }
         crackle()
       }, 70 + Math.random() * 420)
@@ -193,7 +186,6 @@ const build = (ctx: AudioContext, kind: Exclude<AmbientSoundId, 'off'>, next: En
     return
   }
 
-  // 'drone' — a low architectural pad with a slow breathing filter.
   const tones = [55, 82.5, 110.2]
   tones.forEach((frequency, index) => {
     const osc = ctx.createOscillator()
@@ -231,7 +223,6 @@ const build = (ctx: AudioContext, kind: Exclude<AmbientSoundId, 'off'>, next: En
   void now
 }
 
-/** Stops any running soundscape with a short fade, then tears down its graph. */
 export const stopAmbientSound = (): void => {
   currentKind = 'off'
   const current = state
@@ -247,25 +238,21 @@ export const stopAmbientSound = (): void => {
     current.master.gain.setValueAtTime(current.master.gain.value, now)
     current.master.gain.linearRampToValueAtTime(0.0001, now + 0.35)
   } catch {
-    /* ignore */
   }
   window.setTimeout(() => {
     current.sources.forEach((source) => {
       try {
         source.stop()
       } catch {
-        /* not started */
       }
     })
     try {
       current.master.disconnect()
     } catch {
-      /* ignore */
     }
   }, 420)
 }
 
-/** Starts (or switches to) a procedural soundscape. No-op when kind is 'off'. */
 export const startAmbientSound = (kind: AmbientSoundId): void => {
   if (kind === 'off') {
     stopAmbientSound()

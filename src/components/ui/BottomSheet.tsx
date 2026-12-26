@@ -12,7 +12,6 @@ interface BottomSheetProps {
   className?: string
 }
 
-/** Native-feeling bottom sheet built on vaul. */
 export function BottomSheet({
   open,
   onOpenChange,

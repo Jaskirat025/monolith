@@ -168,7 +168,6 @@ const RULES: Array<{ icon: HabitIcon; words: string[] }> = [
   },
 ]
 
-/** Picks a fitting icon from a habit name in any supported language. */
 export const iconForHabit = (name: string): HabitIcon => {
   const text = normalize(name)
   for (const rule of RULES) {

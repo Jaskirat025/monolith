@@ -2,12 +2,6 @@ import { createSnapshot, parseBackup, snapshotToJSON, type BackupPayload } from 
 import { STORAGE_KEYS, readString, writeString } from '../utils/storage'
 import { translate, type Locale } from '../i18n'
 
-/**
- * Zero-server sync: the whole database lives in one private GitHub Gist.
- * The token is kept in localStorage only and never leaves the device
- * except in the request to api.github.com.
- */
-
 const API = 'https://api.github.com'
 const FILE_NAME = 'monolith-backup.json'
 

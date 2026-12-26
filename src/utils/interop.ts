@@ -1,8 +1,3 @@
-/**
- * Interoperability: export to Obsidian-ready Markdown/CSV in a ZIP and to ICS,
- * import from Markdown (Notion/Obsidian), CSV (Todoist/TickTick/Notion) and ZIP.
- * Everything runs locally; nothing is uploaded.
- */
 import { strFromU8, unzipSync, zipSync } from 'fflate'
 import {
   db,
@@ -187,8 +182,6 @@ export function buildMarkdownZip(input: ExportInput): { blob: Blob; filename: st
   return { blob, filename: `monolith-export-${today}.zip` }
 }
 
-/* ------------------------------- ICS export ------------------------------- */
-
 const icsEscape = (value: string): string =>
   value
     .replace(/\\/g, '\\\\')
@@ -197,7 +190,6 @@ const icsEscape = (value: string): string =>
     .replace(/;/g, '\\;')
 
 const icsFold = (line: string): string => {
-  // RFC 5545: fold at 75 octets. Chunk conservatively to keep UTF-8 intact.
   const encoder = new TextEncoder()
   if (encoder.encode(line).length <= 75) return line
   const parts: string[] = []
@@ -210,7 +202,7 @@ const icsFold = (line: string): string => {
       parts.push(current)
       current = char
       currentBytes = bytes
-      limit = 74 // continuation lines start with a space
+      limit = 74
     } else {
       current += char
       currentBytes += bytes
@@ -280,8 +272,6 @@ const hashCode = (value: string): number => {
   for (let i = 0; i < value.length; i += 1) hash = (hash * 31 + value.charCodeAt(i)) | 0
   return hash
 }
-
-/* ------------------------------ Markdown import ---------------------------- */
 
 interface ParsedFrontmatter {
   meta: Record<string, string | string[]>
@@ -431,8 +421,6 @@ const parseMarkdownNote = (filename: string, raw: string, now: number): NoteDraf
     updatedAt,
   }
 }
-
-/* -------------------------------- CSV import ------------------------------- */
 
 const normalizeHeader = (value: string): string =>
   value
@@ -717,8 +705,6 @@ const parseCsvTasks = (raw: string, startOrder: number, now: number, locale: Loc
   return drafts
 }
 
-/* --------------------------------- Import --------------------------------- */
-
 export interface ImportSummary {
   notes: number
   tasks: number
@@ -773,9 +759,7 @@ export async function importFiles(files: File[], locale: Locale): Promise<Import
         } else if (entryExt === 'csv') {
           try {
             collectCsv(strFromU8(entries[name]))
-          } catch {
-            /* ignore unrelated CSV files inside archives */
-          }
+          } catch {}
         }
       })
     } else if (['md', 'markdown', 'txt'].includes(ext)) {

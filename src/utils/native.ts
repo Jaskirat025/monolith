@@ -1,7 +1,3 @@
-/**
- * Thin, typed bridge to the custom Android plugin `MonolithNative`.
- * Every helper degrades to a safe no-op on the web/PWA build.
- */
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core'
 
 export interface InstalledApp {
@@ -103,7 +99,6 @@ export const requestNativeNotificationPermission = async (): Promise<void> => {
   try {
     await Native.requestNotificationPermission()
   } catch {
-    /* ignore */
   }
 }
 
@@ -112,7 +107,6 @@ export const openAccessibilitySettings = async (): Promise<void> => {
   try {
     await Native.openAccessibilitySettings()
   } catch {
-    /* ignore */
   }
 }
 
@@ -121,7 +115,6 @@ export const openNotificationPolicySettings = async (): Promise<void> => {
   try {
     await Native.openNotificationPolicySettings()
   } catch {
-    /* ignore */
   }
 }
 
@@ -130,7 +123,6 @@ export const openAppNotificationSettings = async (): Promise<void> => {
   try {
     await Native.openAppNotificationSettings()
   } catch {
-    /* ignore */
   }
 }
 
@@ -149,7 +141,6 @@ export const syncNativeSettings = async (payload: NativeSyncPayload): Promise<vo
   try {
     await Native.syncSettings({ json: JSON.stringify(payload) })
   } catch {
-    /* ignore */
   }
 }
 
@@ -158,7 +149,6 @@ export const nativeStartFocus = async (options: NativeFocusOptions): Promise<voi
   try {
     await Native.startFocus(options)
   } catch {
-    /* ignore */
   }
 }
 
@@ -167,7 +157,6 @@ export const nativeStopFocus = async (): Promise<void> => {
   try {
     await Native.stopFocus()
   } catch {
-    /* ignore */
   }
 }
 
@@ -176,7 +165,6 @@ export const nativeUpdateWidget = async (snapshot: string): Promise<void> => {
   try {
     await Native.updateWidget({ snapshot })
   } catch {
-    /* ignore */
   }
 }
 
@@ -201,7 +189,6 @@ export const addNativeActionListener = async (
   }
 }
 
-/** Shares any base64-encoded file through the Android share sheet. */
 export const nativeShareFile = async (
   base64: string,
   filename: string,

@@ -7,10 +7,6 @@ import { nativeUpdateWidget } from '../utils/native'
 
 const EMPTY: Task[] = []
 
-/**
- * Mirrors today's plan, localized labels and date into the Android home widget.
- * No-op on web; native widget labels are localized from JS so all six locales work.
- */
 export function WidgetSync() {
   const { locale, t, monolithMinutes } = useApp()
   const tasks = useLiveQuery(() => db.tasks.toArray(), [], EMPTY)

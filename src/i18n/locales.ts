@@ -5,7 +5,6 @@ export const LOCALES = ['en', 'it', 'es', 'fr', 'de', 'pt'] as const
 
 export type Locale = (typeof LOCALES)[number]
 
-/** Language names are always shown in their own language. */
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: 'English',
   it: 'Italiano',
@@ -21,7 +20,6 @@ export const normalizeLocale = (value: unknown): Locale | null => {
   return (LOCALES as readonly string[]).includes(base) ? (base as Locale) : null
 }
 
-/** Picks the first supported language from the device preferences, or English. */
 export const detectLocale = (): Locale => {
   if (typeof navigator === 'undefined') return 'en'
   const candidates = navigator.languages?.length ? navigator.languages : [navigator.language]

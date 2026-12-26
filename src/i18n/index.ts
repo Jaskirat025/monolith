@@ -38,7 +38,6 @@ export const plural = (
   count: number,
   vars?: TranslateVars,
 ): string => {
-  // French treats zero as singular; the other supported locales use "one" only for 1.
   const singular = count === 1 || (locale === 'fr' && count === 0)
   const key = `${base}.${singular ? 'one' : 'other'}` as MessageKey
   return translate(locale, key, { count, ...vars })
@@ -49,5 +48,4 @@ export const createTranslator = (locale: Locale): { t: TFunction; tp: TPFunction
   tp: (base, count, vars) => plural(locale, base, count, vars),
 })
 
-/** Replaces `backtick` spans with a render-friendly split. */
 export const splitInlineCode = (text: string): string[] => text.split('`')

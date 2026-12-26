@@ -12,7 +12,6 @@ interface OverlayModalProps {
   className?: string
 }
 
-/** Centered modal that sits above Ambient Focus and the settings sheet. */
 export function OverlayModal({
   open,
   onClose,

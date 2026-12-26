@@ -32,9 +32,7 @@ export interface WrappedStats {
   consistency: number
   topHabit: string | null
   moodAvg: number | null
-  /** 53 × 7 cells, Monday-first, ending with the current week. */
   yearGrid: HeatCell[]
-  /** 7 cells for the current week. */
   weekCells: HeatCell[]
 }
 
@@ -91,7 +89,6 @@ export function computeWrappedStats(input: WrappedInput, period: 'week' | 'year'
       ratioDays += 1
     }
     if (day && day.mood) {
-      // mood handled below through the mood average
     }
   }
 
@@ -125,7 +122,6 @@ export function computeWrappedStats(input: WrappedInput, period: 'week' | 'year'
     }
   }
 
-  // 53 Monday-first weeks ending with the current week.
   const gridStart = addDays(weekStart, -52 * 7)
   const yearGrid: HeatCell[] = []
   for (let i = 0; i < 53 * 7; i += 1) {
@@ -156,7 +152,6 @@ export function computeWrappedStats(input: WrappedInput, period: 'week' | 'year'
   }
 }
 
-/** ISO-like week number (1–53) for the given date. */
 export function weekNumber(date: Date): number {
   const target = new Date(date.getFullYear(), date.getMonth(), date.getDate())
   const day = (target.getDay() + 6) % 7

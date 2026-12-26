@@ -6,7 +6,6 @@ const reducedMotion = (): boolean =>
   typeof window !== 'undefined' &&
   Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 
-/** Restrained single micro-burst — used when the day is fully closed. */
 export const celebrate = (): void => {
   if (reducedMotion()) return
   confetti({
@@ -22,7 +21,6 @@ export const celebrate = (): void => {
   })
 }
 
-/** Slightly wider burst reserved for streak milestones. */
 export const celebrateMilestone = (): void => {
   if (reducedMotion()) return
   confetti({

@@ -3,11 +3,11 @@ import type { Locale } from './locales'
 export interface SampleTask { title: string; notes: string; tags: string[] }
 export interface SampleNote { title: string; body: string; tags: string[] }
 export interface SampleContent {
-  tasks: SampleTask[] // exactly 7, in seed order: Q1 presentation, morning run, accountant, study offline-first, Android audit, design Today, README+license
-  subtasks: [string, string] // refine narrative arc; export slide deck
-  habits: [string, string, string, string, string] // hydration, reading, meditation, running, deep work
-  notes: SampleNote[] // exactly 8, in seed order: app architecture, monolith ideas, roadmap draft, meeting notes, reading list, weekly review template, focus rituals, shopping & errands
-  sessions: [string, string, string, string] // focus session titles: task0 title, task5 title, task6 title, "Deep Work · deck outline" (translated naturally)
+  tasks: SampleTask[]
+  subtasks: [string, string]
+  habits: [string, string, string, string, string]
+  notes: SampleNote[]
+  sessions: [string, string, string, string]
 }
 
 export const SAMPLE: Record<Locale, SampleContent> = {

@@ -1,7 +1,3 @@
-/**
- * Canvas renderer for share cards: Week, Wrapped, Focus Pledge and Offline Receipt.
- * Everything is drawn locally with the 2D canvas — no images, no network.
- */
 import { translate, type Locale, type MessageKey, type TranslateVars } from '../i18n'
 import { formatHours, longDate, todayKey, weekdayInitials } from './date'
 import { formatBytes, weekNumber, type WrappedStats } from './stats'
@@ -89,7 +85,6 @@ const wrapLines = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number
   return lines
 }
 
-/** The Art Deco M emblem from the app logo, drawn as vector strokes. */
 const drawLogoMark = (ctx: CanvasRenderingContext2D, x: number, y: number, height: number): void => {
   const scale = height / 56
   ctx.save()
@@ -238,12 +233,10 @@ const drawPeriodCard = (
       : t('share.wrappedLabel', { year: stats.year })
   drawBrandRow(ctx, w, tag)
 
-  // Eyebrow
   ctx.fillStyle = GOLD
   font(ctx, 600, 16, 'mono')
   spacedText(ctx, t(mode === 'week' ? 'share.eyebrowWeek' : 'share.eyebrowYear'), 96, 244, 3.6)
 
-  // Hero: deep work hours
   ctx.fillStyle = CREAM
   font(ctx, 700, 160)
   ctx.textAlign = 'left'
@@ -262,7 +255,6 @@ const drawPeriodCard = (
     470,
   )
 
-  // Best streak seal on the right
   const ringCx = w - 204
   const ringCy = 342
   const ringR = 86
@@ -289,7 +281,6 @@ const drawPeriodCard = (
   ctx.textAlign = 'left'
   void heroWidth
 
-  // Heatmap
   if (mode === 'year') {
     const cell = 14
     const gap = 3
@@ -344,7 +335,6 @@ const drawPeriodCard = (
     ctx.textAlign = 'left'
   }
 
-  // Divider
   const dividerY = mode === 'year' ? 748 : 736
   ctx.strokeStyle = 'rgba(216,180,106,0.22)'
   ctx.lineWidth = 1
@@ -353,7 +343,6 @@ const drawPeriodCard = (
   ctx.lineTo(w - 96, dividerY)
   ctx.stroke()
 
-  // Stats row
   const statItems: Array<{ value: string; label: string }> = [
     { value: String(stats.tasksClosed), label: t('share.tasksClosed') },
     { value: String(stats.habitCompletions), label: t('share.habitsDone') },
@@ -376,7 +365,6 @@ const drawPeriodCard = (
     })
   })
 
-  // Secondary facts
   const facts: string[] = []
   if (stats.topHabit) facts.push(t('share.topHabit', { name: stats.topHabit }))
   if (stats.moodAvg !== null) facts.push(t('share.moodAvg', { value: stats.moodAvg.toFixed(1) }))
@@ -403,7 +391,6 @@ const drawPledgeCard = (
   paintBackdrop(ctx, w, h)
   drawBrandRow(ctx, w, t('share.pledgeTag'))
 
-  // Seal
   const cx = w / 2
   const cy = 330
   ctx.strokeStyle = 'rgba(216,180,106,0.8)'
@@ -416,7 +403,6 @@ const drawPledgeCard = (
   ctx.beginPath()
   ctx.arc(cx, cy, 112, 0, Math.PI * 2)
   ctx.stroke()
-  // tiny tick marks around the seal
   ctx.strokeStyle = 'rgba(216,180,106,0.55)'
   for (let i = 0; i < 36; i += 1) {
     const angle = (i / 36) * Math.PI * 2
@@ -428,12 +414,10 @@ const drawPledgeCard = (
   }
   drawLogoMark(ctx, cx - 38, cy - 49, 98)
 
-  // Eyebrow
   ctx.fillStyle = GOLD
   font(ctx, 600, 16, 'mono')
   spacedText(ctx, t('share.pledgeEyebrow'), cx, 540, 4, 'center')
 
-  // Pledge sentence
   ctx.fillStyle = CREAM
   font(ctx, 600, 62)
   const line = t('share.pledgeLine', {
@@ -448,7 +432,6 @@ const drawPledgeCard = (
     ctx.fillText(text, cx, startY + index * lineHeight)
   })
 
-  // Badge
   const badgeY = startY + lines.length * lineHeight + 36
   ctx.fillStyle = GOLD
   ctx.fillRect(cx - 34, badgeY, 68, 2)
@@ -483,7 +466,6 @@ const drawReceiptCard = (
   const bottom = h - 26
   ctx.fillStyle = paper
   ctx.fillRect(28, top, w - 56, bottom - top)
-  // Scalloped perforation
   ctx.fillStyle = '#071210'
   for (let x = 28; x <= w - 28; x += 30) {
     ctx.beginPath()
@@ -553,7 +535,6 @@ const drawReceiptCard = (
     ctx.fillStyle = zero ? accent : ink
     ctx.fillText(value, right, y)
     ctx.textAlign = 'left'
-    // dotted leader
     ctx.strokeStyle = 'rgba(20,34,31,0.25)'
     ctx.lineWidth = 1
     ctx.setLineDash([2, 6])
@@ -581,7 +562,6 @@ const drawReceiptCard = (
   ctx.fillText(t('receipt.thanks'), cx, y)
   ctx.textAlign = 'left'
 
-  // Deterministic barcode
   y += 34
   const seed = `${todayKey()}-${input.totals.tasks}-${input.totals.habits}-${input.totals.notes}-${input.totals.sessions}`
   let hash = 7
@@ -615,7 +595,6 @@ const waitFonts = async (): Promise<void> => {
       document.fonts.load('700 28px "JetBrains Mono"'),
     ])
   } catch {
-    /* fonts unavailable — system fallback still renders cleanly */
   }
 }
 
@@ -652,7 +631,6 @@ export async function renderShareImage(input: ShareCardInput): Promise<{ dataUrl
 
 export type ShareExportResult = 'shared' | 'downloaded' | 'cancelled' | 'failed'
 
-/** Native Android share sheet → Web Share API → file download fallback. */
 export async function exportShareImage(
   dataUrl: string,
   filename: string,
@@ -677,7 +655,6 @@ export async function exportShareImage(
       }
     }
   } catch {
-    /* fall back to download */
   }
   try {
     const anchor = document.createElement('a')

@@ -21,11 +21,6 @@ import org.json.JSONObject;
 
 import java.util.Locale;
 
-/**
- * Ongoing foreground service for an active focus session. It keeps the timer
- * notification alive, applies Do Not Disturb in Monolith Mode (when allowed)
- * and clears the native blocking state when the session ends or is stopped.
- */
 public class FocusService extends Service {
 
     private static final String CHANNEL_ID = "monolith_focus";

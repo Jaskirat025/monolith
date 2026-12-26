@@ -1,12 +1,4 @@
 #!/usr/bin/env node
-/**
- * Encode the landscape promo film as an optimized GIF for the README and social previews.
- *
- *   npm run promo:gif
- *
- * Requirements: ffmpeg-static (devDependency) and docs/promo/monolith-promo.mp4.
- * Override size with GIF_WIDTH, GIF_FPS or GIF_COLORS.
- */
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { existsSync, statSync } from 'node:fs'
@@ -17,9 +9,9 @@ const ROOT = resolve(import.meta.dirname, '..')
 const INPUT = join(ROOT, 'docs', 'promo', 'monolith-promo.mp4')
 const OUTPUT = join(ROOT, 'docs', 'promo', 'monolith-promo.gif')
 
-const WIDTH = Number(process.env.GIF_WIDTH || 800)
-const FPS = Number(process.env.GIF_FPS || 12)
-const COLORS = Number(process.env.GIF_COLORS || 128)
+const WIDTH = Number(process.env.GIF_WIDTH || 720)
+const FPS = Number(process.env.GIF_FPS || 10)
+const COLORS = Number(process.env.GIF_COLORS || 96)
 
 if (!existsSync(INPUT)) {
   console.error('Missing docs/promo/monolith-promo.mp4 — run `npm run promo` first.')

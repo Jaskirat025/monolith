@@ -1,8 +1,3 @@
-/**
- * English is the source-of-truth message catalog.
- * Every other locale is typed against these keys, so a missing or misspelled
- * key is a compile-time error.
- */
 export const en = {
   'meta.description':
     'MONOLITH — an offline-first personal command center for tasks, habits, deep work, notes and mood.',

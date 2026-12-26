@@ -186,7 +186,6 @@ function Shell() {
     [queueCapture, setAmbientOpen, setShareMode, setTab, startMonolithMode, startTimer, t],
   )
 
-  // Native share target, widget / quick-tile launches and deep links.
   useEffect(() => {
     let disposed = false
     let remove: (() => void) | undefined
@@ -206,8 +205,6 @@ function Shell() {
     }
   }, [handleNativeAction])
 
-  // URL entry points: ?action=monolith&min=40, ?action=focus&monolith=1,
-  // ?action=wrapped, ?action=receipt, ?capture=... / ?text=...
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const action = params.get('action')
@@ -249,7 +246,6 @@ function Shell() {
       if (action === 'task') setPaletteOpen(true)
     }
 
-    // Strip only handled entry params; keep demo, lang and any other params.
     ;['action', 'min', 'monolith', 'wrapped', 'capture', 'text'].forEach((key) =>
       params.delete(key),
     )

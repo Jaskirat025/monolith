@@ -1,6 +1,5 @@
 import { Toaster } from 'sonner'
 
-/** Sonner, tuned to the MONOLITH surface tokens (with Undo actions). */
 export function MonolithToaster() {
   return (
     <Toaster

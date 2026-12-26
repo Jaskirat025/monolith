@@ -59,7 +59,6 @@ export async function stepHabit(habit: Habit, date: string, direction: 1 | -1): 
   return setHabitValue(habit, date, next)
 }
 
-/** Human label for a habit, e.g. "6 / 8 glasses" or "25 / 30 min". */
 export const habitLabel = (habit: Habit, log?: HabitLog, locale: Locale = 'en'): string => {
   const value = log?.value ?? 0
   if (habit.type === 'boolean') {

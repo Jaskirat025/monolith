@@ -62,7 +62,6 @@ export interface TimerMeta {
   title: string
   taskId: number | null
   habitId: number | null
-  /** Deep Focus seal: blocks apps on Android, requires slow unlock to end. */
   monolith?: boolean
 }
 
@@ -70,15 +69,11 @@ export type TimerStatus = 'idle' | 'running' | 'paused'
 
 export interface TimerState {
   status: TimerStatus
-  /** Total session length in seconds. */
   duration: number
-  /** Seconds left. */
   remaining: number
-  /** Epoch ms when the running session ends. */
   endsAt: number | null
   startedAt: number | null
   meta: TimerMeta
-  /** Increments on every completed session so the UI can react. */
   completed: number
 }
 
@@ -318,7 +313,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [refreshPermissions])
 
-  // Keep the native blocker, foreground service and widget labels in sync.
   useEffect(() => {
     void syncNativeSettings({
       blockedApps,
@@ -344,7 +338,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     })
   }, [blockedApps, blockDuringFocus, silenceMonolith, monolithMinutes, emergencyUnlocks, t])
 
-  // Procedural ambient sound follows the timer state.
   useEffect(() => {
     if (timer.status === 'running' && ambientSound !== 'off') startAmbientSound(ambientSound)
     else stopAmbientSound()
@@ -422,7 +415,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [t])
 
-  // A session that finished while the app was closed is still recorded.
   useEffect(() => {
     const expired = loadedRef.current?.expired
     if (!expired || completedRecovery.current) return
@@ -450,7 +442,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(id)
   }, [timer, completeSession])
 
-  // Mirror the running timer into the Android foreground service + app blocker.
   useEffect(() => {
     if (timer.status === 'running' && timer.endsAt) {
       void nativeStartFocus({

@@ -7,7 +7,6 @@ import type { Locale } from '../i18n'
 
 const DAY = 86_400_000
 
-/** Deterministic PRNG so the sample content is identical on every device. */
 const mulberry32 = (seed: number) => {
   let state = seed
   return () => {
@@ -262,9 +261,7 @@ async function seedSampleContent(locale: Locale): Promise<void> {
     for (let offset = createdOffset; offset >= 0; offset -= 1) {
       const recent = offset <= 27
       const roll = random()
-      // The last four weeks are a clean streak, so the sample opens on a strong run.
       let completed = recent ? true : roll < 0.84
-      // One intentional miss inside the recent window: a freeze protects the streak.
       if (offset === 11) completed = false
 
       let value = 0
@@ -280,7 +277,6 @@ async function seedSampleContent(locale: Locale): Promise<void> {
           : Math.round(habit.target * (0.3 + random() * 0.5) * 2) / 2
       }
 
-      // Leave two habits partially done today so the Today screen shows progress.
       if (offset === 0 && index === 0) pushLog(habitIds[index], offset, 6, false)
       else if (offset === 0 && index === 1) pushLog(habitIds[index], offset, 25, false)
       else pushLog(habitIds[index], offset, value, completed)
@@ -353,7 +349,6 @@ async function seedSampleContent(locale: Locale): Promise<void> {
   writeRestDays([keyAt(-21)])
 }
 
-/** Removes all content but keeps theme, profile and sync credentials. */
 export async function clearAllData(): Promise<void> {
   await db.transaction(
     'rw',
@@ -372,7 +367,6 @@ export async function clearAllData(): Promise<void> {
   writeRestDays([])
 }
 
-/** Fills the app with sample content for exploring every screen. */
 export async function loadSampleData(locale: Locale = 'en'): Promise<void> {
   await clearAllData()
   await seedSampleContent(locale)
@@ -380,10 +374,6 @@ export async function loadSampleData(locale: Locale = 'en'): Promise<void> {
 
 let demoSeeding: Promise<void> | null = null
 
-/**
- * Public demo: seeds the isolated demo database once per local day.
- * The promise is shared so React StrictMode double-effects cannot seed twice.
- */
 export function ensureDemoData(locale: Locale): Promise<void> {
   if (!isDemoMode()) return Promise.resolve()
   if (demoSeeding) return demoSeeding

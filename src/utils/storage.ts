@@ -1,8 +1,3 @@
-/**
- * Small typed wrapper around localStorage for preferences that are not part of
- * the IndexedDB document store (theme, intentional rest days, sync credentials,
- * native bridge settings). Keys are namespaced in public demo mode.
- */
 import { STORAGE_PREFIX } from './demo'
 
 export type ThemeId = 'emerald' | 'oled'
@@ -43,7 +38,6 @@ export const writeJSON = (key: string, value: unknown): void => {
   try {
     localStorage.setItem(key, JSON.stringify(value))
   } catch {
-    /* storage full or unavailable — the app keeps working in memory */
   }
 }
 
@@ -60,7 +54,6 @@ export const writeString = (key: string, value: string): void => {
     if (value) localStorage.setItem(key, value)
     else localStorage.removeItem(key)
   } catch {
-    /* ignore */
   }
 }
 
@@ -69,7 +62,6 @@ export const removeKeys = (...keys: string[]): void => {
     try {
       localStorage.removeItem(key)
     } catch {
-      /* ignore */
     }
   })
 }
@@ -97,7 +89,6 @@ export const writeRestDays = (days: string[]): void => {
   writeJSON(STORAGE_KEYS.restDays, Array.from(new Set(days)).sort())
 }
 
-/* ---------- Ambient procedural sound ---------- */
 
 const SOUND_IDS: AmbientSoundId[] = ['off', 'brown', 'rain', 'fire', 'drone']
 
@@ -110,7 +101,6 @@ export const writeAmbientSound = (kind: AmbientSoundId): void => {
   writeString(STORAGE_KEYS.audioKind, kind)
 }
 
-/* ---------- Deep Focus / Monolith Mode ---------- */
 
 export const readBlockedApps = (): string[] => {
   const value = readJSON<unknown>(STORAGE_KEYS.blockedApps, [])

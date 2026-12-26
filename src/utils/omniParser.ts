@@ -293,11 +293,6 @@ const extractMode = (
   }
 }
 
-/**
- * Parses the omni-bar syntax into a task, note, habit or focus draft.
- * Canonical English tokens work in every language, alongside localized aliases.
- * Everything is resolved in the user's local time zone.
- */
 export function parseOmni(
   rawInput: string,
   now: Date = new Date(),
@@ -472,6 +467,5 @@ export function parseOmni(
   }
 }
 
-/** Default priority when the user did not type one. */
 export const defaultPriority = (parsed: ParsedOmni): Priority =>
   parsed.tokens.some((t) => t.kind === 'priority') ? parsed.priority : 'med'

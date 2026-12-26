@@ -1,8 +1,3 @@
-/**
- * Gentle, Loop-style habit strength: a slow-moving weighted average of daily
- * completion instead of an all-or-nothing streak. It fades gradually on missed
- * days and can be restored with a single weekly "repair" for yesterday.
- */
 import { db, type Habit, type HabitLog } from '../db/database'
 import { addDays, daysBetween, fromKey, toKey } from './date'
 
@@ -16,7 +11,6 @@ const dayProgress = (habit: Habit, log: HabitLog | undefined): number => {
   return Math.min(1, Math.max(0, value / target))
 }
 
-/** Returns 0–1 habit strength. Newly created habits build up fast, old ones fade slowly. */
 export function habitStrength(habit: Habit, logs: HabitLog[], today = toKey(new Date())): number {
   const createdKey = toKey(new Date(habit.createdAt))
   const start = fromKey(createdKey > today ? today : createdKey)
@@ -45,7 +39,6 @@ export interface RepairResult {
   reason?: 'already' | 'tooEarly' | 'recent' | 'missing'
 }
 
-/** Whether yesterday can still be repaired (one repair per habit per rolling week). */
 export function canRepairYesterday(habit: Habit, logs: HabitLog[], today = toKey(new Date())): boolean {
   if (!habit.id) return false
   const yesterday = toKey(addDays(fromKey(today), -1))
@@ -59,7 +52,6 @@ export function canRepairYesterday(habit: Habit, logs: HabitLog[], today = toKey
   return !recentRepair
 }
 
-/** Marks yesterday complete with the `repaired` flag, rebuilding streak and strength gently. */
 export async function repairYesterday(habit: Habit, logs: HabitLog[], today = toKey(new Date())): Promise<RepairResult> {
   if (!habit.id) return { repaired: false, reason: 'missing' }
   const yesterdayDate = addDays(fromKey(today), -1)

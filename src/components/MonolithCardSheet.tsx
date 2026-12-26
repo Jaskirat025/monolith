@@ -32,7 +32,6 @@ const buildQr = (text: string): QrData => {
   return { viewBox: `0 0 ${size} ${size}`, path }
 }
 
-/** Printable QR / NFC focus card that starts Monolith Mode on Android or the web. */
 export function MonolithCardSheet() {
   const { cardOpen, setCardOpen, monolithMinutes, t } = useApp()
   const [minutes, setMinutes] = useState(monolithMinutes)

@@ -9,7 +9,6 @@ import android.service.quicksettings.TileService;
 
 import org.json.JSONObject;
 
-/** Quick Settings tile that starts a sealed Monolith Mode session. */
 public class MonolithTileService extends TileService {
 
     @Override

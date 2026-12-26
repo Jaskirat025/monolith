@@ -18,11 +18,6 @@ import android.widget.Toast;
 
 import org.json.JSONObject;
 
-/**
- * Full-screen Monolith seal shown on top of a sealed app while a focus session
- * is active. Leaving requires either a deliberate hold, an emergency grace
- * window (limited per session) or going back to focus / home.
- */
 public class BlockOverlayActivity extends Activity {
 
     public static final String EXTRA_PACKAGE = "blocked_package";

@@ -1,7 +1,3 @@
-/**
- * Rasterises the Art Deco emblem for the PWA manifest, the Android launcher
- * and the splash screen. Run `npm run icons` after changing public/icon.svg.
- */
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
@@ -50,7 +46,6 @@ if (await exists(androidRes)) {
     await writeFile(join(androidRes, folder, 'ic_launcher_foreground.png'), png)
   }
 
-  // Adaptive icon: solid emerald plate + the gold M in the safe zone.
   const foreground = `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"

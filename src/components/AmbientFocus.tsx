@@ -13,7 +13,6 @@ const RADIUS = 132
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 const SOUNDS: AmbientSoundId[] = ['off', 'brown', 'rain', 'fire', 'drone']
 
-/** Full-screen, distraction-free deep work surface. */
 export function AmbientFocus() {
   const {
     ambientOpen,

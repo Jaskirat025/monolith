@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-/**
- * Capture the app screens for the README.
- *
- *   npm run dev            # in another terminal
- *   npm run screenshots
- *
- * Output: docs/screenshots/{onboarding,today,tasks,habits,notes}.png
- * Uses a fresh browser profile: the app opens on the empty first-run screen,
- * then the sample content is loaded from Settings before capturing the tabs.
- */
 import puppeteer from 'puppeteer-core'
 import { existsSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -47,7 +37,6 @@ try {
   await page.goto(URL, { waitUntil: 'networkidle0' })
   await page.evaluate(() => document.fonts.ready)
 
-  // First run: onboarding (pick English explicitly for the README screenshots)
   await page.waitForSelector('.onboarding')
   await new Promise((r) => setTimeout(r, 700))
   await page.evaluate(() => {
@@ -63,7 +52,6 @@ try {
   await page.waitForSelector('.nav')
   await new Promise((r) => setTimeout(r, 700))
 
-  // Load the optional sample content from Settings
   await page.click('button[aria-label="Settings"]')
   await page.waitForSelector('.sheet')
   await new Promise((r) => setTimeout(r, 450))

@@ -1,7 +1,6 @@
 import { LOCALES, LOCALE_NAMES } from '../../i18n'
 import { useApp } from '../../store'
 
-/** Native-language selector shared by onboarding and Settings. */
 export function LanguagePicker() {
   const { locale, setLocale, t } = useApp()
 

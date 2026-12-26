@@ -21,10 +21,8 @@ const capitalize = (value: string): string =>
 
 const stripDot = (value: string): string => value.replace(/\.$/, '')
 
-/** Monday 1 January 2024, used to anchor Monday-first weekday labels. */
 const WEEK_ANCHOR = new Date(2024, 0, 1)
 
-/** YYYY-MM-DD in local time. */
 export const toKey = (date: Date): string =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 
@@ -48,7 +46,7 @@ export const addMonths = (date: Date, amount: number): Date => {
 
 export const startOfWeek = (date: Date): Date => {
   const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate())
-  const day = (copy.getDay() + 6) % 7 // Monday = 0
+  const day = (copy.getDay() + 6) % 7
   return addDays(copy, -day)
 }
 
@@ -76,7 +74,6 @@ export const isToday = (date: Date): boolean => toKey(date) === todayKey()
 
 export const isSunday = (date: Date): boolean => date.getDay() === 0
 
-/** Monday-first single-letter weekday initials, localized. */
 export const weekdayInitials = (locale: Locale = 'en'): string[] =>
   Array.from({ length: 7 }, (_, index) =>
     stripDot(formatter(locale, { weekday: 'narrow' }).format(addDays(WEEK_ANCHOR, index)))
@@ -84,25 +81,21 @@ export const weekdayInitials = (locale: Locale = 'en'): string[] =>
       .toLocaleUpperCase(locale),
   )
 
-/** Monday-first short weekday labels, localized and uppercase. */
 export const weekdayShort = (locale: Locale = 'en'): string[] =>
   Array.from({ length: 7 }, (_, index) =>
     stripDot(formatter(locale, { weekday: 'short' }).format(addDays(WEEK_ANCHOR, index)))
       .toLocaleUpperCase(locale),
   )
 
-/** Twelve short month labels, localized and uppercase. */
 export const monthsShort = (locale: Locale = 'en'): string[] =>
   Array.from({ length: 12 }, (_, month) =>
     stripDot(formatter(locale, { month: 'short' }).format(new Date(2024, month, 1)))
       .toLocaleUpperCase(locale),
   )
 
-/** "MON 14 DEC", localized and compact. */
 export const headerDate = (date: Date, locale: Locale = 'en'): string =>
   `${weekdayShort(locale)[(date.getDay() + 6) % 7]} ${date.getDate()} ${monthsShort(locale)[date.getMonth()]}`
 
-/** "Monday 14 December", following the locale's natural order. */
 export const longDate = (key: string, locale: Locale = 'en'): string => {
   const date = fromKey(key)
   return capitalize(
@@ -110,7 +103,6 @@ export const longDate = (key: string, locale: Locale = 'en'): string => {
   )
 }
 
-/** "14 Dec", localized. */
 export const shortDate = (key: string, locale: Locale = 'en'): string => {
   const date = fromKey(key)
   const parts = formatter(locale, { day: 'numeric', month: 'short' }).formatToParts(date)
@@ -119,7 +111,6 @@ export const shortDate = (key: string, locale: Locale = 'en'): string => {
   return `${day} ${month}`.trim()
 }
 
-/** "Today" / "Tomorrow" / "Yesterday" / localized long date. */
 export const relativeDay = (key: string, locale: Locale = 'en'): string => {
   const diff = daysBetween(new Date(), fromKey(key))
   if (diff === 0) return translate(locale, 'common.today')
@@ -148,5 +139,4 @@ export const formatHours = (minutes: number): string => {
   return Number.isInteger(hours) ? `${hours}` : hours.toFixed(1)
 }
 
-/** Day of the year, 1-based. */
 export const dayOfYear = (date: Date): number => daysBetween(new Date(date.getFullYear(), 0, 1), date) + 1

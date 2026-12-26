@@ -6,12 +6,6 @@ import android.content.Intent;
 import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 
-/**
- * Local-only accessibility service used by Monolith Mode. It checks the
- * foreground package only while a focus session is active and shows the
- * Monolith seal when that package is in the user's sealed list. It never reads
- * screen content and sends nothing off the device.
- */
 public class AppBlockerAccessibilityService extends AccessibilityService {
 
     private long lastLaunchAt = 0L;

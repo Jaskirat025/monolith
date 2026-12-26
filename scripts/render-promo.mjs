@@ -1,14 +1,4 @@
 #!/usr/bin/env node
-/**
- * Render the MONOLITH promo motion graphics to MP4.
- *
- *   npm run promo                 # 16:9 master + 9:16 cut + posters
- *   PROMO_FRAMES=60 npm run promo # quick preview (first 2 s)
- *
- * Requirements: Google Chrome (or CHROME_PATH), ffmpeg-static (devDependency).
- * The page itself is promo/promo.html; every animation is driven by window.__seek(t),
- * so frames are deterministic and the output is repeatable.
- */
 import { createServer } from 'node:http'
 import { spawn } from 'node:child_process'
 import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs'
@@ -19,7 +9,7 @@ import ffmpegPath from 'ffmpeg-static'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const OUT_DIR = join(ROOT, 'docs', 'promo')
-const PORT = 4391
+const PORT = Number(process.env.PROMO_PORT || 4391)
 const FPS = 24
 const LIMIT = Number(process.env.PROMO_FRAMES || 0)
 const STILL = Number(process.env.PROMO_STILL || 0)
@@ -35,8 +25,9 @@ const MIME = {
 }
 
 const FORMATS = [
-  { key: 'landscape', width: 1920, height: 1080, file: 'monolith-promo.mp4', posterAt: 4.6, poster: 'monolith-poster.png' },
-  { key: 'vertical', width: 1080, height: 1920, file: 'monolith-promo-vertical.mp4', posterAt: 7.9, poster: 'monolith-poster-vertical.png' },
+  { key: 'landscape', width: 1920, height: 1080, file: 'monolith-promo.mp4', posterAt: 13.6, poster: 'monolith-poster.png' },
+  { key: 'vertical', width: 1080, height: 1920, file: 'monolith-promo-vertical.mp4', posterAt: 13.6, poster: 'monolith-poster-vertical.png' },
+  { key: 'square', width: 1080, height: 1080, file: 'monolith-promo-square.mp4', posterAt: 13.6, poster: 'monolith-poster-square.png' },
 ]
 
 function chromePath() {

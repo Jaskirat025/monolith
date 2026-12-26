@@ -13,7 +13,6 @@ interface SlowUnlockProps {
 
 const HOLD_MS = 4000
 
-/** Deliberate friction before leaving or pausing a Monolith Mode session. */
 export function SlowUnlock({ action, onCancel, onConfirm }: SlowUnlockProps) {
   const { t } = useApp()
   const [progress, setProgress] = useState(0)

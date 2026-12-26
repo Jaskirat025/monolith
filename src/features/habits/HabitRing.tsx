@@ -7,7 +7,6 @@ interface HabitRingProps {
   size?: number
 }
 
-/** Thin champagne ring used on habit tiles and rows. */
 export function HabitRing({ progress, complete = false, size = 28 }: HabitRingProps) {
   const stroke = 2.2
   const radius = (size - stroke) / 2

@@ -30,7 +30,6 @@ const hintKey = (mode: ShareMode) =>
         ? 'share.pledgeHint'
         : 'share.receiptHint'
 
-/** Full-screen share studio: Week, Wrapped, Focus Pledge and Offline Receipt cards. */
 export function ShareCardSheet() {
   const {
     shareMode,
@@ -79,7 +78,6 @@ export function ShareCardSheet() {
           if (!cancelled) setStorageBytes(estimate.usage ?? 0)
         })
         .catch(() => {
-          /* storage estimate is optional */
         })
     }
     return () => {

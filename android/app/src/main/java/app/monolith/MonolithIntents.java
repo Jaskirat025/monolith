@@ -16,11 +16,6 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-/**
- * Shared, local-only state for the native MONOLITH layer: user settings synced
- * from the web store, the active focus session, pending launch actions and the
- * home-screen widget snapshot. Backed by a private SharedPreferences file.
- */
 final class MonolithIntents {
 
     static final String PREFS = "monolith_native";
@@ -60,7 +55,6 @@ final class MonolithIntents {
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    /* ---------- Settings synced from the web store ---------- */
 
     static Set<String> getBlockedApps(Context context) {
         Set<String> result = new HashSet<>();
@@ -132,7 +126,6 @@ final class MonolithIntents {
         return defaults;
     }
 
-    /* ---------- Focus session & app blocking ---------- */
 
     static void beginFocus(Context context, long endsAt, long durationSeconds, String title, boolean monolith) {
         long fallback = System.currentTimeMillis() + Math.max(1L, durationSeconds) * 1000L;
@@ -206,7 +199,6 @@ final class MonolithIntents {
         return true;
     }
 
-    /* ---------- Do Not Disturb ---------- */
 
     static void maybeSilenceForFocus(Context context, boolean monolith) {
         if (!monolith || !isSilenceMonolith(context)) return;
@@ -237,7 +229,6 @@ final class MonolithIntents {
         else maybeSilenceForFocus(context, true);
     }
 
-    /* ---------- Pending launch actions ---------- */
 
     static void storePending(Context context, String action, String text, int min, boolean monolith) {
         if (action == null || action.isEmpty() || "none".equals(action)) return;
@@ -277,7 +268,6 @@ final class MonolithIntents {
         return pending;
     }
 
-    /** Translates share targets, monolith:// deep links and widget/tile extras into a pending action. */
     static void captureIntent(Context context, Intent intent) {
         if (intent == null) return;
         String action = null;

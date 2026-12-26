@@ -59,7 +59,6 @@ export function checklistItems(body: string): ChecklistItem[] {
     .map((block) => ({ line: block.line, text: block.text, checked: Boolean(block.checked) }))
 }
 
-/** Toggles a checklist marker on a specific source line. */
 export function toggleChecklistLine(body: string, line: number): string {
   const lines = body.split('\n')
   const target = lines[line]

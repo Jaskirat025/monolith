@@ -23,7 +23,6 @@ interface CalendarCardProps {
   onSelect: (key: string | null) => void
 }
 
-/** 7-day strip that expands into a full monthly grid. */
 export function CalendarCard({ notes, tasks, selected, onSelect }: CalendarCardProps) {
   const { t, locale } = useApp()
   const today = todayKey()

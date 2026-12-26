@@ -1,8 +1,3 @@
-﻿/**
- * Zero-asset audio: a small Web Audio synthesizer for the focus chime.
- * The AudioContext is created lazily and resumed by the first user gesture.
- */
-
 let context: AudioContext | null = null
 
 export const getAudioContext = (): AudioContext | null => {
@@ -13,7 +8,6 @@ export const getAudioContext = (): AudioContext | null => {
   return context
 }
 
-/** Call from a tap handler so the first chime is never blocked. */
 export const primeAudio = (): void => {
   const ctx = getAudioContext()
   if (ctx && ctx.state === 'suspended') void ctx.resume()
@@ -35,7 +29,6 @@ const tone = (ctx: AudioContext, frequency: number, start: number, duration: num
 
 export type ChimeKind = 'complete' | 'streak' | 'tap'
 
-/** A soft, architectural three-note chime â€” no audio files shipped. */
 export const playChime = (kind: ChimeKind = 'complete'): void => {
   if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
     return

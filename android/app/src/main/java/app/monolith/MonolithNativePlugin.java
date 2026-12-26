@@ -43,7 +43,6 @@ public class MonolithNativePlugin extends Plugin {
 
     private static final int REQUEST_NOTIFICATIONS = 7311;
 
-    /* ---------- Permissions & installed apps ---------- */
 
     @PluginMethod
     public void getInstalledApps(PluginCall call) {
@@ -178,7 +177,6 @@ public class MonolithNativePlugin extends Plugin {
         call.resolve();
     }
 
-    /* ---------- Settings, focus service & widget ---------- */
 
     @PluginMethod
     public void syncSettings(PluginCall call) {
@@ -252,7 +250,6 @@ public class MonolithNativePlugin extends Plugin {
         call.resolve();
     }
 
-    /* ---------- Pending actions ---------- */
 
     private JSObject toJSObject(JSONObject pending) {
         JSObject result = new JSObject();
@@ -284,7 +281,6 @@ public class MonolithNativePlugin extends Plugin {
         notifyListeners("pendingAction", toJSObject(pending), false);
     }
 
-    /* ---------- Share sheet ---------- */
 
     @PluginMethod
     public void shareFile(PluginCall call) {
@@ -305,7 +301,6 @@ public class MonolithNativePlugin extends Plugin {
             Context context = getContext();
             File dir = new File(context.getCacheDir(), "shared");
             if (!dir.exists() && !dir.mkdirs()) {
-                // fall through; FileOutputStream will fail and return shared=false
             }
             String safeName = filename.replaceAll("[^A-Za-z0-9._-]", "_");
             if (safeName.isEmpty()) safeName = "monolith-share.png";

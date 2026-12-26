@@ -29,7 +29,7 @@ MONOLITH è un'app Android offline-first e una PWA installabile per attività, a
   <img src="./docs/promo/monolith-promo.gif" alt="Anteprima di MONOLITH" width="100%" />
 </a>
 
-Una promo di 16 secondi generata da codice. È disponibile anche come [MP4 16:9](./docs/promo/monolith-promo.mp4), [MP4 verticale 9:16](./docs/promo/monolith-promo-vertical.mp4) e poster [orizzontale](./docs/promo/monolith-poster.png) / [verticale](./docs/promo/monolith-poster-vertical.png). Il sorgente è in [`promo/`](./promo); esegui `npm run promo` per rigenerare video, poster e GIF.
+Una promo di 25 secondi generata da codice. È disponibile anche come [MP4 16:9](./docs/promo/monolith-promo.mp4), [MP4 verticale 9:16](./docs/promo/monolith-promo-vertical.mp4), [MP4 quadrato 1:1](./docs/promo/monolith-promo-square.mp4) e poster [orizzontale](./docs/promo/monolith-poster.png) / [verticale](./docs/promo/monolith-poster-vertical.png) / [quadrato](./docs/promo/monolith-poster-square.png). Il sorgente è in [`promo/`](./promo); esegui `npm run promo` per rigenerare video, poster e GIF.
 
 ## Screenshot
 

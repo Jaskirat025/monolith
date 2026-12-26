@@ -9,7 +9,6 @@ import android.service.quicksettings.TileService;
 
 import org.json.JSONObject;
 
-/** Quick Settings tile that opens the Today capture bar. */
 public class CaptureTileService extends TileService {
 
     @Override

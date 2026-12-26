@@ -1,9 +1,5 @@
 import { translate, type Locale, type MessageKey } from './index'
 
-/**
- * Canonical units created by the omni-bar and sample data. Stored user data
- * keeps these keys so they can follow the selected language later.
- */
 const UNIT_KEYS: Record<string, MessageKey> = {
   glasses: 'units.glasses',
   pages: 'units.pages',

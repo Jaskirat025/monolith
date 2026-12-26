@@ -37,7 +37,6 @@ export interface Habit {
   name: string
   icon: HabitIcon
   type: HabitType
-  /** Boolean: 1. Numeric: amount in `unit`. Timed: minutes. */
   target: number
   unit: string
   step: number
@@ -49,12 +48,10 @@ export interface Habit {
 export interface HabitLog {
   id?: number
   habitId: number
-  /** YYYY-MM-DD */
   date: string
   value: number
   completed: boolean
   updatedAt: number
-  /** True when the day was restored with the gentle repair action. */
   repaired?: boolean
 }
 
@@ -64,7 +61,6 @@ export interface Note {
   body: string
   tags: string[]
   pinned: boolean
-  /** YYYY-MM-DD */
   date: string
   createdAt: number
   updatedAt: number
@@ -78,17 +74,13 @@ export interface FocusSession {
   minutes: number
   startedAt: number
   endedAt: number
-  /** YYYY-MM-DD */
   date: string
-  /** True when the session ran inside Monolith Mode. */
   monolith?: boolean
 }
 
 export interface MoodLog {
   id?: number
-  /** YYYY-MM-DD */
   date: string
-  /** 1 = Drained … 5 = In Flow */
   level: 1 | 2 | 3 | 4 | 5
   note?: string
 }

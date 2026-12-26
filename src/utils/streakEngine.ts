@@ -7,7 +7,6 @@ export interface DayActivity {
   habitsTotal: number
   tasksClosed: number
   ratio: number
-  /** 0 = empty, 1 = partial, 2 = goal reached */
   level: 0 | 1 | 2
   rest: boolean
   mood: number | null
@@ -16,12 +15,10 @@ export interface DayActivity {
 export interface StreakSummary {
   current: number
   best: number
-  /** Freezes available right now (max 3). */
   freezes: number
   frozenDays: string[]
   restDays: string[]
   activeDays: number
-  /** Average completion across tracked days, 0–1. */
   consistency: number
 }
 
@@ -31,11 +28,6 @@ const FREEZE_MILESTONE = 7
 const isHabitActiveOn = (habit: Habit, dateKey: string): boolean =>
   toKey(new Date(habit.createdAt)) <= dateKey && !habit.archived
 
-/**
- * Global consistency streak with automatic freeze consumption.
- * A day counts when every active habit is completed (or the day is a rest day).
- * Today that is still in progress never breaks the streak.
- */
 export function computeStreak(params: {
   habits: Habit[]
   logs: HabitLog[]
@@ -108,7 +100,6 @@ export function computeStreak(params: {
         freezes = Math.min(MAX_FREEZES, freezes + 1)
       }
     } else if (key === today) {
-      // The day is still open: do not break or extend the streak.
     } else if (freezes > 0) {
       freezes -= 1
       frozenDays.push(key)
@@ -129,7 +120,6 @@ export function computeStreak(params: {
   }
 }
 
-/** Consecutive completed days for a single habit. */
 export function habitStreak(habitId: number, logs: HabitLog[], today = toKey(new Date())): number {
   const done = new Set(logs.filter((log) => log.habitId === habitId && log.completed).map((log) => log.date))
   let cursor = fromKey(today)
@@ -153,7 +143,6 @@ export interface ActivityInput {
   restDays: string[]
 }
 
-/** Activity index used by the annual heatmap and calendar dots. */
 export function buildActivityIndex({
   habits,
   logs,
@@ -213,7 +202,6 @@ export function buildActivityIndex({
   return index
 }
 
-/** Weekly completion values for the M T W T F S S strip. */
 export function weeklyValues(
   habitId: number,
   logs: HabitLog[],

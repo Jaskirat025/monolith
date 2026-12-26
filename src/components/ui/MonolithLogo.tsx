@@ -4,10 +4,6 @@ interface MonolithLogoProps {
   className?: string
 }
 
-/**
- * The MONOLITH emblem: a stepped Art Deco M built from two fluted towers and a
- * chevron valley. Metallic champagne gold on alabaster hairlines.
- */
 export function MonolithLogo({ size = 26, withWordmark = false, className = '' }: MonolithLogoProps) {
   return (
     <span className={`brand ${className}`}>

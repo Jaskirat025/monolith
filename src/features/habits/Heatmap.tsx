@@ -19,10 +19,6 @@ interface Tooltip {
   y: number
 }
 
-/**
- * Unified 52-week contribution grid: habit completion and closed tasks
- * share three shades of the same scale.
- */
 export function Heatmap({ index, weeks = 52 }: HeatmapProps) {
   const { t, tp, locale } = useApp()
   const scrollRef = useRef<HTMLDivElement>(null)
